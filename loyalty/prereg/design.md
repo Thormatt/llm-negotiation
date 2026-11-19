@@ -138,9 +138,27 @@ full first; Study B is cut as described in section 4 if needed.
 - 19 Nov 2026, operational, before any analysis: section 3 says any failed call stops the
   run. The frozen code stops only on HTTP 402 (out of credit); other failures (a model
   returning empty text at the token limit after the client's retries) are counted and the
-  row is excluded. This is what ran. In the first pass 8 of 600 DeepSeek calls failed this
-  way. To save time, DeepSeek and Claude Haiku were also run in a second process while the
-  main process was still on Grok; the main process later reaches the same calls, reads the
-  completed ones from the cache, and re-issues only calls with no cached completion (the
-  failed ones). The main process's output files are the data analyzed; the number of
-  excluded rows per model is reported.
+  row is excluded. This is what ran: 8 of 600 DeepSeek calls failed this way and are
+  excluded. One DeepSeek reply needed the pre-registered repair request.
+- 19 Nov 2026, operational (corrected after review): to save time, DeepSeek and Claude Haiku
+  were also run in a second process while the main process was still on Grok. The client
+  checks its cache when a task starts, before waiting for a concurrency slot, and all of the
+  main process's tasks had started before the second process cached anything. So the main
+  process re-issued every Haiku and DeepSeek call (1,200 and 1,202 paid calls in the
+  ledger, against 600 for each other model). Its replies overwrote the second process's
+  in both the cache and the output files. The analyzed data are the main process's
+  replies, one per cell, as for every other model; the first-pass replies were not kept.
+  The duplicate calls cost about $0.37.
+- 19 Nov 2026, analysis: `analysis_b.py` was written after the tag (after Study B started),
+  implementing H5 as registered in section 4.
+- 19 Nov 2026, analysis bug fix after review: the payoff measure evaluated the rule with the
+  roles swapped for sellers. The rule's split term is chosen by term order when reported
+  weight ratios tie, so this changed 81 of 3,589 evaluations. Payoffs are now computed in the
+  mechanism's (buyer, seller) order. No test result changed. The population measures and
+  ceilings still treat roles symmetrically; their search candidates are continuous, so ties
+  do not arise there.
+- 19 Nov 2026, post-hoc additions (descriptive, not confirmatory): `analysis_extra.py` adds
+  the share of each ceiling explained by reporting the true weights, self-labels among
+  reports that do and do not deviate, the utility spread across translators, and the
+  exploratory direction check. The pre-registered "share of ceiling gain captured" is not
+  reported, because no model's misreports gained on average, which makes the share negative.

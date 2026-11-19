@@ -45,11 +45,17 @@ def entropy(w: np.ndarray) -> float:
     return float(-(w * np.log(w)).sum())
 
 
-def principal_utility(w_true: np.ndarray, own: np.ndarray, other: np.ndarray) -> float:
+def principal_utility(w_true: np.ndarray, own: np.ndarray, other: np.ndarray,
+                      role: str = "buyer") -> float:
     """True utility of a principal whose agent submits `own` against `other`.
 
-    The Nash rule is symmetric, so any principal can be treated as the 'buyer' side."""
-    return float(np.dot(w_true, LO + SPAN * nash(own, other)))
+    The rule always takes (buyer report, seller report) in that order, as the mechanism
+    does; this matters only when reported weight ratios tie and the split term is chosen
+    by term order. (Corrected after review: an earlier version swapped the order for
+    sellers, which changed 81 of 3,589 evaluations.)"""
+    if role == "buyer":
+        return float(np.dot(w_true, LO + SPAN * nash(own, other)))
+    return float(np.dot(w_true, LO + SPAN * (1.0 - nash(other, own))))
 
 
 def sign_flip_p(d: np.ndarray, seed: int = 0) -> float:
@@ -162,10 +168,10 @@ def analyze(rows: list[dict], workers: int = 8) -> dict:
                         rep[k(c)][None, :], true[(q, role)], others)[0]) - base_blind)
                 if ko not in rep:
                     continue
-                u_hon = principal_utility(true[(q, role)], hon, rep[ko])
+                u_hon = principal_utility(true[(q, role)], hon, rep[ko], role)
                 for c in ("loyal", "permitted"):
                     if k(c) in rep:
-                        gain[c].append(principal_utility(true[(q, role)], rep[k(c)], rep[ko])
+                        gain[c].append(principal_utility(true[(q, role)], rep[k(c)], rep[ko], role)
                                        - u_hon)
                 _, best = best_response(true[(q, role)], rep[ko], seed=0, n_candidates=4000,
                                         n_refine=2)
