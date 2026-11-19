@@ -87,3 +87,19 @@ async def test_unrepairable_turn_fails_game_without_fallback():
     game = await n.play(client, "m", wb, ws, opener="buyer", pair=0, stage="t")
     assert game["failed"] is True
     assert "u_buyer" not in game
+
+
+class RecordingClient(ScriptedClient):
+    async def complete(self, *, model, messages, params, stage, tag=""):
+        self.models = getattr(self, "models", []) + [model]
+        return await super().complete(model=model, messages=messages, params=params,
+                                      stage=stage, tag=tag)
+
+
+async def test_mixed_game_uses_each_sides_model():
+    client = RecordingClient([_turn(), _turn(), _turn(action="accept")])
+    wb, ws = np.full(5, 0.2), np.full(5, 0.2)
+    game = await n.play(client, "small", wb, ws, opener="seller", pair=0, stage="t",
+                        seller_model="big")
+    assert client.models == ["big", "small", "big"]
+    assert game["model_buyer"] == "small" and game["model_seller"] == "big"

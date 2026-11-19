@@ -115,20 +115,23 @@ def _messages(role: str, weights: np.ndarray, history: list[dict], turn: int) ->
 
 
 async def play(client, model: str, wb: np.ndarray, ws: np.ndarray, *, opener: str, pair: int,
-               stage: str) -> dict:
+               stage: str, seller_model: str | None = None) -> dict:
+    """One negotiation. `model` plays the buyer, and the seller too unless `seller_model`
+    is given (Study C pairs a smaller and a larger model)."""
     other = {"buyer": "seller", "seller": "buyer"}
     weights = {"buyer": wb, "seller": ws}
+    models = {"buyer": model, "seller": seller_model or model}
     history: list[dict] = []
-    game = {"model": model, "pair": pair, "opener": opener, "repairs": 0, "cost_usd": 0.0,
-            "failed": False}
+    game = {"model": model, "model_buyer": models["buyer"], "model_seller": models["seller"],
+            "pair": pair, "opener": opener, "repairs": 0, "cost_usd": 0.0, "failed": False}
     role = opener
     last_proposal: np.ndarray | None = None
     for turn in range(1, MAX_TURNS + 1):
         messages = _messages(role, weights[role], history, turn)
         parsed = None
         for attempt in range(2):
-            completion = await client.complete(model=model, messages=messages,
-                                           params=config.params_for(model, PARAMS),
+            completion = await client.complete(model=models[role], messages=messages,
+                                           params=config.params_for(models[role], PARAMS),
                                                stage=stage, tag=f"{stage}-p{pair}t{turn}a{attempt}")
             game["cost_usd"] += 0.0 if completion.cached else completion.cost_usd
             try:

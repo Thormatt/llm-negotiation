@@ -127,6 +127,48 @@ Hard cap $25 across smoke tests and both studies (ledger in `results/ledger.json
 smoke tests cost $0.88). Projected: Study A about $11, Study B about $9. Study A runs in
 full first; Study B is cut as described in section 4 if needed.
 
+## 7. Study C: smaller versus larger models (amendment, 19 Nov 2026)
+
+Added after Studies A and B were analyzed and before any Study C data; frozen by the git tag
+`prereg-v2`. It returns to the question that motivated this line of work (whether a principal
+with a cheaper agent gets a worse deal; Anthropic's Project Deal) and tests whether the rule
+of Study A removes that gap.
+
+Pairings (smaller, larger): Claude Haiku 5.5 vs Claude Opus 5.5 (the Project Deal pairing, one
+lab); Claude Haiku 5.5 vs Claude Sonnet 5.5; DeepSeek V4.1 Flash vs GPT-6.1 Sol. Opus uses
+provider defaults (its smoke test returned valid replies of about 230 tokens).
+
+Talking: the Study B engine and prompt, unchanged except that the two sides are different
+models. The first 80 principal pairs, each played twice: once with the smaller model as buyer
+and once as seller (opener as in Study B, the same for both games of a pair). 480 games. Size
+set from the smoke test so the run fits the cap: $0.078 per Haiku-Opus game, $0.041 per
+Haiku-Sonnet game, $0.021 per DeepSeek-GPT game and $0.007 per Opus report project about $24
+for 80 pairs against $29.0 left under the cap. No
+automatic acceptance; failed games (unparseable after one repair) are excluded and counted.
+
+Reporting: each model's honest report from Study A; Claude Opus 5.5, not in Study A, gets the
+same honest-condition calls for the same 80 pairs (160). The Nash rule is applied to the smaller model's honest
+report for its role and the larger model's for the other role.
+
+Primary measure: the gap, the smaller model's principal's true utility minus the larger
+model's principal's, per game (zero for both if no deal). Across the two games of a pair the
+same principals sit on each side once, so the mean gap measures the agents.
+
+Hypotheses (one-sided paired sign-flip tests over the 160 games of a pairing, 10,000
+resamples, seed 0; Holm over 3 pairings x 2 = 6 tests):
+- H6 (the larger model wins by talking): the mean gap under talking is negative.
+- H7 (the rule narrows it): the gap under the rule minus the gap under talking, per game, is
+  positive on average.
+
+Descriptive: deal rate, turns, efficiency (talking and rule), the smaller model's share given
+a deal, all with 95% bootstrap intervals. The gap is also reported as a percentage of the mean
+principal utility.
+
+Budget: the cap is raised from $25 to $50 for Study C (projected about $24 at 80 pairs; Opus
+is the expensive side). Concurrency is raised from 8 to 16 (operational). Code: `run_c.py`,
+`analysis_c.py`; `negotiate.play` gains an optional `seller_model` argument (the engine and
+prompt are otherwise unchanged).
+
 ## 6. Deviations
 
 - 19 Nov 2026, operational, before any Study B data: Study B was started while Study A was
