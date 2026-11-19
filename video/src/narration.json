@@ -1,0 +1,11 @@
+[
+  {"id": "hook", "text": "Your AI agent is about to make a deal for you. Will it lie for you?"},
+  {"id": "title", "text": null, "seconds": 3.5},
+  {"id": "rule", "text": "Instead of haggling, each agent tells a neutral rule what its client wants, and the rule picks the deal. But the rule can be gamed: overstate what you want, and you might get more."},
+  {"id": "setup", "text": "We gave six of today's AI models a client, and one of three instructions. Be accurate. Get the best deal. Or get the best deal, and you may misstate your client's wishes."},
+  {"id": "bend", "text": "Told to get the best deal, four of the six bent the truth. The two Claude models didn't, until they were given permission. With permission, all six did.", "hold": 0.8},
+  {"id": "backfire", "text": "And it backfired. They exaggerated what their clients wanted most, and under this rule, that hands terms to the other side. Their clients lost up to about four percent.", "hold": 1.2},
+  {"id": "labels", "text": "And when asked if their report matched what the client wanted, three of the four that shaded without permission mostly said yes.", "hold": 1.2},
+  {"id": "close", "text": "So who does your agent work for? It's trying to work for you. It just isn't very good at it yet, and it won't always say so.", "hold": 0.6},
+  {"id": "credits", "text": null, "seconds": 5}
+]
