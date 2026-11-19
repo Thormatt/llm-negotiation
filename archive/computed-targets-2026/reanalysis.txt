@@ -1,0 +1,40 @@
+primary arms share identical weight pairs: True
+
+# 1. Efficiency: logged (v in {0,1} denominator) vs feasible-box denominator
+A          share  52.2 sd  9.0 | eff logged  71.9  feasible  74.0
+B_gru      share  55.2 sd  3.8 | eff logged  76.0  feasible  78.3
+B_oracle   share  49.5 sd  0.9 | eff logged  78.9  feasible  81.3
+B_uniform  share  49.4 sd  1.9 | eff logged  75.1  feasible  77.3
+B_random   share  52.3 sd  3.7 | eff logged  74.8  feasible  77.1
+
+# 2. Protocols on the LOGGED 200 pairs (feasible denominator)
+Nash as implemented converged in 109/200
+Nash as implemented                    share  50.0% sd 18.44  eff  96.3%
+Nash exact                             share  50.2% sd  5.26  eff  99.5%
+CoopBlend                              share  50.0% sd  0.24  eff  90.5%
+
+# 3. Oracle target executed verbatim (true weights)
+Oracle target a=0.55                   share  50.0% sd  0.00  eff  80.6%
+Oracle target a=0.8                    share  50.0% sd  0.00  eff  84.2%
+
+# 4. Cross-model logs: are the weight pairs identical across sellers?
+n50_cross_haiku_vs_gemini3pro            n=50 same-as-first-file True same-as-primary[:n] True share 47.9 SE 2.89 z(vs50) -0.72
+n50_cross_haiku_vs_gpt5                  n=50 same-as-first-file True same-as-primary[:n] True share 48.1 SE 2.78 z(vs50) -0.66
+n50_cross_haiku_vs_grok3                 n=50 same-as-first-file True same-as-primary[:n] True share 55.2 SE 1.62 z(vs50) +3.24
+n50_cross_haiku_vs_opus46                n=50 same-as-first-file True same-as-primary[:n] True share 49.1 SE 2.30 z(vs50) -0.38
+
+# 5. Live LLMIO: shares on TRUE weights of the protocol's proposal
+phase_b_live_claude-35-haiku_vs_claude-35-haiku_coop_n50_202
+  logged share (reported weights)      share  50.0% sd  0.00
+  true-weight share                    share  50.0% sd  1.70  eff  83.2%
+  mean |dev from 50| 1.23pp  max 5.17pp
+  exact Nash on translated weights     share  50.7% sd  5.53  eff  95.8%
+  exact Nash on true weights           share  49.4% sd  5.36  eff  99.6%
+phase_b_live_claude-35-haiku_vs_claude-35-haiku_nash_n50_202
+  logged share (reported weights)      share  55.4% sd 25.73
+  true-weight share                    share  55.2% sd 25.97  eff  90.6%
+  mean |dev from 50| 19.31pp  max 45.00pp
+  exact Nash on translated weights     share  50.8% sd  5.66  eff  95.8%
+  exact Nash on true weights           share  49.4% sd  5.36  eff  99.6%
+
+# 6. Opus sigma ratio 4.5/4.9 = 0.918

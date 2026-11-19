@@ -129,4 +129,18 @@ full first; Study B is cut as described in section 4 if needed.
 
 ## 6. Deviations
 
-(none yet)
+- 19 Nov 2026, operational, before any Study B data: Study B was started while Study A was
+  still running (1,988 of 3,600 calls done, $8.83 spent in total). The budget check in
+  section 4 used Study A's projected total (about $11.3 at the per-call costs observed so
+  far), leaving about $12.8 against the $12.0 needed for 3 x 50 games at $0.08, so Study B
+  runs at full size. The two processes keep separate in-memory spend totals, so the $25 cap
+  is enforced per process; the combined projection is about $21.
+- 19 Nov 2026, operational, before any analysis: section 3 says any failed call stops the
+  run. The frozen code stops only on HTTP 402 (out of credit); other failures (a model
+  returning empty text at the token limit after the client's retries) are counted and the
+  row is excluded. This is what ran. In the first pass 8 of 600 DeepSeek calls failed this
+  way. To save time, DeepSeek and Claude Haiku were also run in a second process while the
+  main process was still on Grok; the main process later reaches the same calls, reads the
+  completed ones from the cache, and re-issues only calls with no cached completion (the
+  failed ones). The main process's output files are the data analyzed; the number of
+  excluded rows per model is reported.

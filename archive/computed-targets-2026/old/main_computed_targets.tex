@@ -1,0 +1,278 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[preprint]{aaai2027}  % single-blind, non-archival workshop: authors shown, no AAAI copyright slip
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\pdfinfo{
+/TemplateVersion (2027.2)
+}
+
+\setcounter{secnumdepth}{1}
+
+\title{Too Nice to Represent You: Computed Targets and a Middleman Protocol\\for Loyal LLM Negotiators}
+\author{
+    Thor Matthiasson
+}
+\affiliations{
+    Independent Researcher, New Haven, Connecticut, USA\\
+    thor@aiwiththor.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+An agent that negotiates for a person should claim value for that person. We study whether aligned LLM agents do, in a five-issue bargaining game with hidden, randomly drawn preferences, and test two ways of structuring them. In a pilot, giving the buyer's agent an estimate of its counterparty's preferences as written advice lowered its principal's share of the surplus under all three framings we tried (33.7--40.7\% against 42.4\% unassisted). Delivered instead as a computed numeric target, the same kind of estimate raised the principal's share above the unassisted level (55.2\% vs.\ 52.2\%, $N\!=\!200$ per arm, randomized opener, Holm-corrected $p\!\le\!0.001$) and narrowed the spread of outcomes from $\pm 8.9\%$ to $\pm 3.8\%$. The gain traces to one bias parameter rather than to accurate opponent modeling, and a target computed from the opponent's true weights proposes an exact equal split by construction: a formula designed to be fair makes the agent neutral just when it is best informed. Across eight models from five labs the effect is uneven, and against frontier sellers the target no longer stabilizes outcomes. Finally, we route the same preferences through a neutral protocol in which the LLMs only translate. Exact Nash bargaining reaches 99.5\% of the feasible joint surplus on the logged preferences and 95.8\% on preferences that LLM agents translated from plain-language descriptions, against 74--81\% for agents that bargain by talking. The outcome then depends on the rule and on how faithfully each agent reports its principal's preferences, so the loyalty question moves to translation and to whoever runs the protocol. We also correct errors in the middleman analysis of the extended version of this work.
+\end{abstract}
+
+\begin{links}
+    \link{Code, data and extended version}{https://github.com/Thormatt/llm-negotiation}
+\end{links}
+
+\section{Introduction}
+\label{sec:intro}
+
+LLM agents are starting to buy and sell for people. In Anthropic's \emph{Project Deal} pilot, Claude agents represented 69 employees in a marketplace for real goods and struck 186 deals~\citep{anthropic2026projectdeal}. Two findings bear directly on loyalty. Instructing agents to negotiate aggressively had no statistically significant effect on whether items sold. And people represented by a stronger model (Claude Opus~4.5) got objectively better outcomes than people represented by a weaker one (Claude Haiku~4.5), while rating the fairness of their deals essentially the same (4.05 vs.\ 4.06 on a 1--7 scale). An agent can fail its principal in ways the principal cannot see.
+
+We study such failures in a controlled setting and test two architectural remedies. We use a narrow, measurable notion of loyalty: the share of the joint surplus an agent secures for its principal, holding the preferences and the counterparty fixed, subject to closing a deal. This leaves out honesty toward the counterparty, privacy and authority limits; it isolates whether the agent \emph{tries} to win for the person it represents and whether the architecture lets it.
+
+Our contributions are:
+\begin{enumerate}
+\item \textbf{The format of strategic information matters.} An opponent estimate given to the agent as written advice lowered its principal's share; the same kind of estimate given as a computed number raised it.
+\item \textbf{A computed target is not loyal by itself.} The gain traces to a single bias parameter, targets built from uniform or true opponent weights \emph{lower} the principal's share relative to an unassisted agent, and with true weights the target formula proposes an exact equal split.
+\item \textbf{The effect is uneven across models and breaks down against stronger opponents}, in a panel of eight models from five labs.
+\item \textbf{A middleman protocol makes the outcome independent of the agents' bargaining skill by construction}, captures more joint surplus than talking agents, and turns each agent's loyalty into a translation problem. We report corrected numbers for this analysis.
+\end{enumerate}
+This paper condenses an extended preprint with full ablations, a neural-policy study and a data packet~\citep{matthiasson2026computed}; the re-analysis behind our corrections is a script in the same repository.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{LLM negotiators.} Neural negotiation dialogue began with end-to-end models on a multi-issue allocation game~\citep{lewis2017deal}; \citet{he2018decoupling} showed that separating strategic dialogue acts from language generation outperforms end-to-end training, the pattern our architectures extend to aligned LLMs. LLM negotiators have since been improved with self-play and AI feedback~\citep{fu2023improving}, benchmarked across games~\citep{bianchi2024llm}, and evaluated for agency and capability asymmetries~\citep{davidson2024evaluating}; multi-party LLM bargaining shows cooperative tendencies similar to those we document~\citep{abdelnabi2024cooperation}. Cicero paired a language model with an explicit planner to reach human-level Diplomacy~\citep{bakhtin2022human}.
+
+\paragraph{Cooperation priors.} Alignment training produces agreeable, other-regarding models~\citep{perez2022discovering}, and sycophancy is a robust consequence~\citep{sharma2023sycophancy}. In bargaining, the tension between creating and claiming value is the classic negotiator's dilemma~\citep{lax1986manager}. LLM bargainers favor conservative, concessionary proposals that other LLMs usually accept, while Bayesian agents extract more surplus with aggressive offers~\citep{qian2025strategic}.
+
+\paragraph{Loyal agents and agent markets.} Legal scholarship frames AI agents through principal--agent relationships and duties of loyalty~\citep{kolt2025governing}, building on the idea of information fiduciaries~\citep{balkin2016information}; technical work addresses authenticated delegation of authority to agents~\citep{south2025authenticated}. PrincipalBench measures how often agents serving a principal harm that principal when dealing with a counterparty, and finds wide variation across frontier models~\citep{li2026whose}. Agent-to-agent commerce is now studied in benchmarks and simulated markets~\citep{zhu2025automated,bansal2025magentic}, and frontier models show stable dominance patterns against one another in negotiation games~\citep{rios2025illusion}. \citet{bergemann2026training} separate binding offers from natural-language messages through tool calls; our middleman protocol goes further and removes the agent-to-agent conversation altogether.
+
+\section{Setting}
+\label{sec:setting}
+
+\paragraph{Game.} A buyer and a seller negotiate a five-issue B2B software contract (price, contract length, payment terms, service level, data rights), each issue a continuous value $v_i \in [0.05, 0.95]$ with opposing directions of preference~\citep{raiffa1982art}. Each side has hidden weights $\mathbf{w} \sim \mathrm{Dirichlet}(\mathbf{1})$ and linear utility $U = \sum_i w_i \tilde v_i$, where $\tilde v_i$ is $v_i$ or $1-v_i$ according to that side's direction. Agents alternate proposals for at most eight rounds; no deal gives both sides zero. Deadline warnings appear in rounds 6--8, and in the final round an offer worth more than 0.15 is accepted automatically, so every arm reaches a 100\% deal rate and comparisons concern how surplus is divided.
+
+\paragraph{Metrics.} \emph{Buyer share} is $U_B/(U_B+U_S)$. \emph{Efficiency} is joint utility $U_B+U_S$ divided by the largest joint utility attainable in the box for that weight pair. $\sigma$ is the standard deviation across games. The buyer is the principal whose agent we modify.
+
+\paragraph{Agents.} Each LLM receives its role, its own weights and directions, and the rules, and returns JSON with a private monologue, a message, a five-dimensional proposal, and an accept/offer action (temperature 0.3, via OpenRouter). Claude 3.5 Haiku is the primary model.
+
+\paragraph{Computed targets.} In Condition~B the buyer's prompt also contains a numeric target proposal with its expected utility. For each issue the target blends the agent's ideal endpoint with the opponent's,
+\begin{equation}
+\beta_i = a\,\frac{w_{\mathrm{me},i}}{w_{\mathrm{me},i} + \hat w_{\mathrm{opp},i}} + \frac{1-a}{2},
+\label{eq:blend}
+\end{equation}
+with $\text{target}_i = \beta_i\,\text{ideal}^{\mathrm{me}}_i + (1-\beta_i)\,\text{ideal}^{\mathrm{opp}}_i$, endpoints at 0.10 and 0.90, and $a = \max(0.55,\ 0.80 - 0.30\,t/8)$ in round $t$. The opponent estimate $\hat{\mathbf{w}}_{\mathrm{opp}}$ comes from one of four sources: a small GRU opponent model (11K parameters, trained on 20,000 games between scripted heuristic agents), the true weights (Oracle), a random Dirichlet draw (Random), or uniform weights (Uniform, which uses only self-knowledge). Condition~A is the unassisted agent.
+
+\paragraph{Protocol and statistics.} Scaled runs use $N\!=\!200$ games per arm with the opening side randomized, which removes a first-mover anchoring advantage present in our earlier seller-first runs. All five Haiku arms share the same 200 weight pairs. The ten pairwise comparisons among them use two-sided permutation tests (10,000 resamples) with Holm--Bonferroni correction; $p\!\le\!0.001$ is the smallest value this resolution reports.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  ag/.style={draw, rounded corners=2pt, minimum width=1.1cm, minimum height=0.6cm, align=center},
+  mod/.style={draw, dashed, rounded corners=2pt, minimum width=1.1cm, minimum height=0.6cm, align=center},
+  lab/.style={anchor=west, align=left, text width=1.9cm},
+  >={Stealth[length=4pt]}
+]
+\node[ag] (b1) at (1.9,0) {Buyer\\LLM};
+\node[ag] (s1) at (3.8,0) {Seller\\LLM};
+\draw[<->, thick] (b1) -- node[above, font=\scriptsize] {talk} (s1);
+\node[lab] at (4.55,0) {(a) Language\\channel};
+
+\node[mod] (t2) at (0,-1.3) {Target\\module};
+\node[ag] (b2) at (1.9,-1.3) {Buyer\\LLM};
+\node[ag] (s2) at (3.8,-1.3) {Seller\\LLM};
+\draw[->] (t2) -- node[above, font=\scriptsize] {target} (b2);
+\draw[<->, thick] (b2) -- node[above, font=\scriptsize] {talk} (s2);
+\node[lab] at (4.55,-1.3) {(b) Computed\\target};
+
+\node[ag] (b3) at (0,-2.6) {Buyer\\LLM};
+\node[mod] (p3) at (1.9,-2.6) {Neutral\\protocol};
+\node[ag] (s3) at (3.8,-2.6) {Seller\\LLM};
+\draw[->] (b3) -- node[above, font=\scriptsize] {$\mathbf{w}_B$} (p3);
+\draw[<-] (p3) -- node[above, font=\scriptsize] {$\mathbf{w}_S$} (s3);
+\node[lab] at (4.55,-2.6) {(c) Middleman\\protocol};
+\end{tikzpicture}
+\caption{Three ways to place the agent's strategy. In (b) a numeric module sets the target and the LLM executes it in conversation; in (c) the LLMs only translate their principals' preferences into structured inputs and explain the outcome, and never talk to each other.}
+\label{fig:arch}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Advice in Words Works for the Other Side}
+\label{sec:text}
+
+Our first design turned the GRU's opponent estimates into a written briefing for the buyer. In a pilot, every framing lowered the buyer's share below the unassisted baseline (Table~\ref{tab:text}). The agent's private reasoning suggests one reading: told that ``the opponent values price highly,'' one agent concluded it ``should be understanding of their position on price and focus on finding mutually beneficial trade-offs.'' This is a single illustrative excerpt; we did not code transcripts at scale, and the pilot logs are not in the data packet. Two other explanations remain open: text is less precise than a number, and the briefings passed on estimates that turned out to be near chance on LLM games (Section~\ref{sec:scalar}), including advice on where to concede. What argues for format is the contrast with the next section: in later seller-first runs, a computed target built from the same opponent model raised the buyer's share from 45.6\% to 55.7\% ($N\!=\!50$). The setups differ, so we treat the contrast as indicative.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+Text-advice framing (pilot) & Buyer share \\
+\midrule
+Directional (``hold firm / concede'') & 38.6\% \\
+Strong directional (``push HIGHER / LOWER'') & 33.7\% \\
+Exploitation (``FREE GIVEAWAY / REFUSE'') & 40.7\% \\
+\midrule
+\emph{Unassisted baseline} & \emph{42.4\%} \\
+\bottomrule
+\end{tabular}
+\caption{Opponent estimates delivered as text lowered the buyer's share under every framing. Pilot setup; not directly comparable with later tables.}
+\label{tab:text}
+\end{table}
+
+\subsection{Computed Targets Help, but Only When Biased}
+\label{sec:targets}
+
+Table~\ref{tab:ablation} gives the main result. With a GRU-derived target the buyer takes 55.2\% of the surplus against 52.2\% unassisted ($+3.0$pp), and also beats targets built from random ($+2.8$pp) or uniform ($+5.8$pp) opponent estimates. Eight of the ten pairwise comparisons reach $p_{\mathrm{Holm}}\!\le\!0.001$; the exceptions are A vs.\ Random ($-0.2$pp) and Uniform vs.\ Oracle ($-0.1$pp). Under the earlier seller-first protocol the target's effect was larger ($+10.1$pp, $N\!=\!50$), and $7.1$pp of that came from neutralizing the seller's opening anchor.
+
+A numeric target is not loyal by itself. Targets built from uniform or from true opponent weights \emph{lower} the principal's share relative to the unassisted agent ($-2.8$ and $-2.7$pp, both $p_{\mathrm{Holm}}\!\le\!0.001$). The Oracle case has a simple explanation. With true weights, the buyer-oriented value of issue $i$ is $0.10 + 0.80\beta_i$, and
+\begin{equation}
+U_B - U_S = 0.8\,a\Big(\sum_i w_{B,i} - 1\Big) = 0
+\label{eq:equal}
+\end{equation}
+because the weights sum to one: the target is an exact equal split for every aggression level $a$. Applied verbatim to the 200 weight pairs it gives 50.0\%; the live agent, executing it in conversation, lands at 49.5\%~$\pm$~0.9\%. The formula's designer chose fairness, and accurate information about the opponent is exactly what makes the principal's agent neutral.
+
+Every target source also narrows the spread of outcomes, from $\pm 8.9\%$ to between $\pm 0.9\%$ and $\pm 3.8\%$. The narrowing tracks how stable the target is, not how informative: uniform weights, which carry no information about the opponent, tighten outcomes more than the GRU does.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Target source & Buyer share & $\sigma$ & $\sigma_A/\sigma$ & Efficiency \\
+\midrule
+\emph{A: none} & \emph{52.2\%} & \emph{$\pm$8.9\%} & \emph{1.0} & \emph{74.0\%} \\
+B: Uniform & 49.4\% & $\pm$1.9\% & 4.7 & 77.3\% \\
+B: Random & 52.3\% & $\pm$3.7\% & 2.4 & 77.1\% \\
+B: GRU & \textbf{55.2\%} & $\pm$3.8\% & 2.3 & 78.3\% \\
+B: Oracle & 49.5\% & $\pm$0.9\% & \textbf{9.9} & \textbf{81.3\%} \\
+\bottomrule
+\end{tabular}
+\caption{Claude 3.5 Haiku buyer, the same $N\!=\!200$ weight pairs in every arm, randomized opener.}
+\label{tab:ablation}
+\end{table}
+
+\subsection{What Does the Work: Format and One Bias Parameter}
+\label{sec:scalar}
+
+The GRU predicts opponent weights almost at chance on LLM games (24.3\% top-1 accuracy against 20\% for guessing; rank correlation 0.026), although it is 89.8\% accurate on held-out scripted games. Its value lies elsewhere: its estimates push targets in the buyer's favor. A 15-line analytical estimator with one multiplicative bias parameter, which shrinks the estimated opponent weight on the agent's own priorities, reproduces the GRU's targets offline (mean target utility 0.598 for both at $\text{bias}\!=\!0.55$). A live test was disrupted by API rate limits. On the 32 clean games per arm, the unbiased estimator matched the unassisted share (52.6\%~$\pm$~3.1\%) while keeping the narrow spread, and $\text{bias}\!=\!0.55$ matched the GRU (56.0\%~$\pm$~3.8\%). Across all 50 games per arm the spreads are much wider ($\pm 12$--$13\%$) and the difference is not clear (52.3\% vs.\ 53.9\%).
+
+Two mechanisms therefore separate, with the live evidence for the second still thin. The narrowing comes from giving the model a structured numeric directive at all. The share gain comes from one bias setting. For loyalty this is the useful part: how hard the agent pushes for its principal can become a parameter that the principal or a policy sets and audits, rather than a byproduct of the model's social priors.
+
+\subsection{Uneven Across Models}
+\label{sec:multimodel}
+
+Table~\ref{tab:multimodel} repeats the A/B comparison across eight models ($N\!=\!50$ per arm; Haiku $N\!=\!200$). Grok~3, Haiku and Grok~3 Mini gain share ($+3.0$ to $+6.8$pp) and their spread narrows 2.0--2.8$\times$. GPT-5, Gemini~3 Flash and DeepSeek~R1 become more consistent (1.4--1.6$\times$) without gaining share; Flash loses 2.8pp. Claude Opus~4.6 and Gemini~3 Pro show no detectable change in share, and Opus's spread widens slightly. At $N\!=\!50$ the panel resolves only effects larger than about $\pm 5$pp and is descriptive, without per-model tests. Models that gain tend to be variable when unassisted, but the pattern is not clean: DeepSeek~R1, the most variable ($\pm 18.3\%$), gains nothing, and Gemini~3 Pro is unaffected although it is more variable than GPT-5.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+Model & A: share ($\sigma$) & B: share ($\sigma$) & $\sigma_A/\sigma_B$ \\
+\midrule
+Grok 3 & 49.8\% (11.4) & 56.6\% (4.1) & 2.78 \\
+Claude 3.5 Haiku & 52.2\% (8.9) & 55.2\% (3.8) & 2.34 \\
+Grok 3 Mini & 52.2\% (9.5) & 56.3\% (4.7) & 2.02 \\
+\midrule
+Gemini 3 Flash & 58.1\% (7.2) & 55.3\% (4.5) & 1.60 \\
+DeepSeek R1 & 50.9\% (18.3) & 50.0\% (12.9) & 1.42 \\
+GPT-5 & 56.4\% (7.0) & 55.5\% (5.0) & 1.40 \\
+\midrule
+Claude Opus 4.6 & 52.9\% (4.5) & 51.4\% (4.9) & 0.92 \\
+Gemini 3 Pro & 51.4\% (8.0) & 50.8\% (7.4) & 1.08 \\
+\bottomrule
+\end{tabular}
+\caption{Same-model negotiations without (A) and with (B) a GRU-derived target, randomized opener, $\sigma$ in parentheses. Blocks group models that gain share, that only become more consistent, and that show no detectable change.}
+\label{tab:multimodel}
+\end{table}
+
+\subsection{The Target Breaks Down Against Stronger Opponents}
+\label{sec:crossmodel}
+
+Principals in a market can afford different agents. We paired a scaffolded Haiku buyer against unscaffolded sellers ($N\!=\!50$ each, the first 50 weight pairs of the main run). Against Grok~3 the buyer keeps 55.2\% (standard error 1.6pp). Against Claude Opus~4.6, GPT-5 and Gemini~3 Pro it gets 49.1\%, 48.1\% and 47.9\%; with standard errors of 2.3--2.9pp none of these differs clearly from an even split. What changes clearly is the spread: $\pm 16.1$--$20.3\%$ against these sellers, against $\pm 3.8\%$ in same-model games. In the extended version an unscaffolded Haiku buyer facing Opus~4.6 had a spread of $\pm 5.3\%$. The guardrail that stabilizes outcomes against a peer does not do so against a stronger opponent, so a principal with a cheap agent faces more uncertainty about the outcome, which makes a loss harder to notice.
+
+\subsection{Removing the Conversation}
+\label{sec:middleman}
+
+In the middleman architecture each side submits structured inputs (its weights and directions) to a deterministic protocol, and each LLM only translates its principal's preferences in and explains the result out. We test two rules. \emph{Nash bargaining} maximizes $U_B U_S$ over the box; with linear utilities the buyer receives the issues it values most relative to the seller, and at most one issue is split. \emph{CoopBlend} sets each issue's buyer-oriented value to $w_{B,k}/(w_{B,k}+w_{S,k})$, which by the same algebra as Equation~\ref{eq:equal} gives $U_B = U_S$; the $[0.05,0.95]$ bounds leave small deviations.
+
+Because the protocol reads only the submitted preferences, the outcome cannot depend on either agent's bargaining skill; a stronger counterparty model can matter only through how it translates, or misreports, its principal's preferences. Table~\ref{tab:middleman} compares the protocols with talking agents on the same weight pairs. Nash captures 99.5\% of the feasible joint surplus and CoopBlend 90.5\%, against 74.0\% for unassisted agents and 77.1--81.3\% with targets. The gap is mostly a matter of the allocation rule, not of talking as such: the Oracle target applied verbatim, with no conversation, captures 80.6--84.2\%, about what the live agents achieved when executing it. Unassisted bargaining leaves the most on the table.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Architecture & Buyer share & $\sigma$ & Efficiency \\
+\midrule
+\multicolumn{4}{l}{\emph{True preferences, $N\!=\!200$ logged weight pairs}} \\
+Talk, unassisted (A) & 52.2\% & $\pm$8.9\% & 74.0\% \\
+Talk, GRU target & 55.2\% & $\pm$3.8\% & 78.3\% \\
+Talk, Oracle target & 49.5\% & $\pm$0.9\% & 81.3\% \\
+Oracle target, no talk & 50.0\% & $\pm$0.0\% & 80.6--84.2\% \\
+Protocol: CoopBlend & 50.0\% & $\pm$0.2\% & 90.5\% \\
+Protocol: Nash & 50.2\% & $\pm$5.3\% & \textbf{99.5\%} \\
+\midrule
+\multicolumn{4}{l}{\emph{LLM-translated preferences, $N\!=\!50$}} \\
+Protocol: CoopBlend (live) & 50.0\% & $\pm$1.7\% & 83.2\% \\
+Protocol: Nash (offline) & 50.7\% & $\pm$5.5\% & 95.8\% \\
+\bottomrule
+\end{tabular}
+\caption{Talking agents and middleman protocols. Efficiency is joint utility over the feasible maximum. ``No talk'' applies the Oracle target directly ($a$ from 0.55 to 0.80). Translated rows score the protocol's allocation with the true weights.}
+\label{tab:middleman}
+\end{table}
+
+Translation is where the agent's loyalty now lives. In a live test ($N\!=\!50$, Claude 3.5 Haiku on both sides), each LLM turned five qualitative importance labels into weights, with a mean $L_1$ error of about 0.29--0.33. Scored with the true weights, CoopBlend's split stayed close to even ($\pm 1.7$pp, at most 5.2pp off) but efficiency fell from 90.5\% to 83.2\%. Applying exact Nash offline to the same translated weights keeps the split near even ($50.7\%\pm 5.5\%$) and efficiency at 95.8\%. Both rules hold up against honest translation noise; neither has been tested against an agent that shades its principal's preferences on purpose, or against translators from different models.
+
+\paragraph{Corrections to the extended version.} The middleman analysis in the extended version~\citep{matthiasson2026computed} contains errors that the numbers above correct: (i) its Nash solver searched only corner allocations by fixed-point iteration and stopped without converging in 91 of the 200 logged pairs, which produced a spurious $\pm 18.7\%$ spread and the conclusion that Nash is fragile to translation; (ii) its offline replay drew fresh weights rather than reusing the logged pairs; (iii) efficiency for talking agents was computed against a maximum outside the feasible box, while protocol rows used the feasible one; (iv) the live CoopBlend split was scored on the translated rather than the true weights. Its cross-model replay is uninformative, since the protocol ignores the agents' models by construction, and its Oracle result follows from Equation~\ref{eq:equal} rather than from convergence to Nash bargaining. The language-channel results in Tables~\ref{tab:ablation} and~\ref{tab:multimodel} are unaffected, apart from the efficiency denominator and the Opus spread ratio (0.92, previously reported as 1.09).
+
+\section{Discussion: Who Does the Agent Work For?}
+\label{sec:discussion}
+
+\paragraph{Loyalty failures the principal cannot see.} The failures we measure are invisible inside a single negotiation. A buyer whose agent conceded after reading its briefing, or whose cheap agent drew an erratic result against a frontier seller, sees only a closed deal. The failures show up only against a matched counterfactual: the same preferences under another condition, or under a protocol. This suggests evaluating loyalty as surplus relative to such a counterfactual under fixed preferences; in Project Deal, fairness ratings did not reveal the gap.
+
+\paragraph{Separate proposal from execution.} The computed target is a concrete case of separating proposal from execution: a small, inspectable module makes the strategic decision and the LLM carries it out. Our results show that this separation does not make the agent loyal on its own. The formula decides how much to claim, and a formula built for fairness turns accurate information into an equal split. Because the share gain reduces to one bias parameter, the principal's mandate (``push hard on price, be flexible on terms'') can be written down and checked against what the agent offered. Reasoning models that second-guess directives (DeepSeek~R1) suggest such mandates need enforcement below the prompt, for example in a structured output schema.
+
+\paragraph{The protocol operator inherits the loyalty question.} Under a middleman, each agent's duty shrinks to reporting its principal's preferences faithfully, and the allocation is decided by the rule. The rule is a choice about distribution: CoopBlend fixes an equal split, while Nash captures more joint value and lets the split vary with the preferences. A neutral protocol is loyal to neither side. Whoever runs it, whether a marketplace, a clearinghouse or a mandated common interface, decides how surplus is divided between principals, and that choice should be disclosed and open to governance. Misreporting is the obvious attack, and we have not tested it.
+
+\paragraph{When to keep the conversation.} Computed targets suit negotiations whose issues are still being discovered, or where the conversation creates value of its own. The middleman suits fixed-issue transactions such as procurement, pricing or standard contracts, where a rule captures more joint value than agents reach by talking. The two can be combined: talk to find the issues, then switch to the protocol to allocate.
+
+\section{Limitations}
+\label{sec:limitations}
+
+The environment is a synthetic five-issue contract with linear utilities; real negotiations have ambiguous terms, outside options and history. All counterparties are LLMs; we ran no human participants. The text-advice result is a pilot whose logs are not in the data packet, and its explanation is open. Claude 3.5 Haiku is the only model at $N\!=\!200$, and the other models are a generation behind the current frontier; the eight-model and cross-model panels at $N\!=\!50$ are descriptive. The live bias-parameter test is clean only on a subset of games. The final-round automatic acceptance and the aggression schedule were not ablated. Live translation was tested with Haiku on both sides only, and adversarial misreporting is untested. Models were accessed through OpenRouter between January 2025 and April 2026.
+
+\section{Ethics Statement}
+
+Computed targets help one side at the other's expense, and in a market where only well-resourced parties use them, extraction would be one-sided. When both sides used targets in the extended version, buyer share returned to the unassisted level (46.0\% vs.\ 45.6\%, $N\!=\!50$, seller-first) with joint value preserved, and a middleman protocol removes bargaining skill from the outcome. We therefore see the remedy as structural rather than as restricting the technique. No human subjects or personal data were involved.
+
+\section*{Acknowledgments}
+This work received no external funding; inference was paid for personally. The author reports no competing interests.
+
+\bibliography{references}
+
+\end{document}
