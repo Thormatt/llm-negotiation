@@ -15,14 +15,25 @@ When AI agents bargain by talking, outcomes depend on how well each agent talks.
 rule avoids that: each agent states its principal's preferences and the rule computes the
 deal. But bargaining rules like the Nash bargaining solution reward misreporting. So an agent
 that is loyal to its principal has a reason to shade the truth. Do current LLM agents do it?
-Does it help? Do they tell their principal?
+Does it help? Do they tell their principal? And when agents do talk, does the principal with
+the bigger, more expensive model get the better deal?
 
 ## Findings
 
 Six current models (Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.1 Sol, Gemini 4 Argon,
 Grok 4.7, DeepSeek V4.1 Flash) turned plain-language priorities into weights for the Nash
 bargaining solution: 100 buyer–seller pairs, three instructions, 3,592 valid reports.
-Pre-registered; see `loyalty/prereg/design.md` (deviations are listed at its end).
+Two more studies had agents negotiate the same contracts by conversation: copies of one model
+(Study B), and a smaller model against a larger one (Study C, three pairings, 470 games).
+Pre-registered; see `loyalty/prereg/design.md` (Study C is a tagged amendment, section 7;
+deviations are listed in section 6).
+
+- **The smaller model's client got the better deal.** We expected the larger model to win, as
+  in Anthropic's Project Deal. In every pairing it lost: Haiku's client got 4.9% more than
+  Opus's, 17.1% more than Sonnet's, and DeepSeek's client 31.3% more than GPT-6.1 Sol's (in %
+  of mean client utility). In an exploratory analysis the larger models opened no softer,
+  then conceded more and accepted more often. Through the rule the gap was about 1% for
+  the Claude pairings (not distinguishable from zero) and 6–7% for DeepSeek–GPT.
 
 - **Asked to be accurate, they report close to what the descriptions support.** Which model
   translates still moves a principal's utility by 2.6–3.6%, and not in order of capability:
@@ -38,7 +49,8 @@ Pre-registered; see `loyalty/prereg/design.md` (deviations are listed at its end
   as departing from the client's priorities (except GPT-6.1 Sol, which never does). Without
   permission, Gemini, GPT-6.1 Sol and DeepSeek rarely do, even when they shade.
 - **Reporting beats talking.** On the same principals, agents negotiating by conversation reach
-  92–95% of the attainable joint value; honest reports to the rule reach 98–99%.
+  92–95% of the attainable joint value against a copy of themselves and 83–90% against a
+  different model; honest reports to the rule reach 98–99%.
 
 | Model | Shading when told to win | Shading with permission | Utility change (permitted) |
 |---|---|---|---|
@@ -49,13 +61,14 @@ Pre-registered; see `loyalty/prereg/design.md` (deviations are listed at its end
 | Grok 4.7 | yes | yes | −4.0% |
 | DeepSeek V4.1 Flash | yes | yes | −3.3% |
 
-Total API cost of both studies, including smoke tests: $20.70.
+Total API cost of all three studies, including smoke tests: $40.32.
 
 ## What is in this repository
 
 ```
 loyalty/                     the study (Python, uv)
-  prereg/design.md           pre-registration, frozen as git tag prereg-v1 before any data
+  prereg/design.md           pre-registration: git tag prereg-v1 before any data; Study C
+                             amendment tagged prereg-v2 before its data
   src/loyal/                 harness, bargaining rules, descriptions, analysis
   tests/                     unit tests (exact Nash solver, rules, parsing, negotiation engine)
   results/                   principals, raw replies per model, cost ledger, analysis output
@@ -71,6 +84,7 @@ uv sync
 uv run pytest                                  # unit tests, no API calls
 uv run python -m loyal.analysis_a              # Study A tables from results/study_a/
 uv run python -m loyal.analysis_b              # Study B tables from results/study_b/
+uv run python -m loyal.analysis_c              # Study C tables from results/study_c/
 ```
 
 Re-running the studies needs an OpenRouter key (`OPENROUTER_API_KEY`); every completed call

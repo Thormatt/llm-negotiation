@@ -204,3 +204,18 @@ prompt are otherwise unchanged).
   reports that do and do not deviate, the utility spread across translators, and the
   exploratory direction check. The pre-registered "share of ceiling gain captured" is not
   reported, because no model's misreports gained on average, which makes the share negative.
+- 19 Nov 2026, Study C: 10 of the 160 DeepSeek-GPT games were lost to DeepSeek calls that
+  returned empty text at the token limit (counted as failed calls by the client, as in Study
+  A, so the game was not recorded); 150 games are analyzed, and 10 principal pairs have only
+  one of their two games. On the 140 games from complete pairs the gap is unchanged (0.183 vs
+  0.184). Total spend after Study C: $40.32 of the $50 cap. The pre-registered direction of
+  H6 and H7 assumed the larger model would win; the observed gaps run the other way, so both
+  are unsupported as written. Why the smaller models won (concessions, who accepts, first
+  offers) is examined post hoc and reported as exploratory. The code is `exploratory()` in
+  `analysis_c.py`, written after the results. One DeepSeek honest report for these pairs is
+  missing (a failed Study A call), so the rule is evaluated on 149 of the 150 games.
+  After an independent review, two more post hoc checks were added to `exploratory()`:
+  acceptances split by whether the accepting side opened (who accepts depends partly on who
+  moves last), and the rule gap over every principal pair and role with both honest reports,
+  not only completed games (DeepSeek-GPT: 6.0% of mean utility on 159 cases, against 6.9%
+  on the 149 games).

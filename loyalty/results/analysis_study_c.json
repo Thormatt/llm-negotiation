@@ -1,0 +1,323 @@
+{
+ "pairings": {
+  "anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5": {
+   "games": 160,
+   "failed": 0,
+   "deal_rate": 1.0,
+   "mean_turns": 8.86875,
+   "repairs": 0,
+   "cost_usd": 9.7953257,
+   "gap_talk": [
+    0.030803720404445484,
+    0.012750925357542247,
+    0.04954143551371058
+   ],
+   "gap_rule": [
+    0.005980184718812566,
+    -0.018057240920312224,
+    0.03023919959907702
+   ],
+   "rule_minus_talk": [
+    -0.024823535685632926,
+    -0.05483975056915083,
+    0.004739958135397308
+   ],
+   "gap_talk_pct_of_mean_utility": 4.9071557315534795,
+   "gap_rule_pct_of_mean_utility": 0.9526673185370996,
+   "small_share_given_deal": [
+    0.5119395753542533,
+    0.504506353085414,
+    0.5195875500526201
+   ],
+   "efficiency_talk": [
+    0.8929376387880594,
+    0.8858221192325164,
+    0.8996884123110352
+   ],
+   "efficiency_rule": [
+    0.9862079135631386,
+    0.9829672243491226,
+    0.9890429735393859
+   ],
+   "n_talk": 160,
+   "n_rule": 160
+  },
+  "anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5": {
+   "games": 160,
+   "failed": 0,
+   "deal_rate": 1.0,
+   "mean_turns": 8.71875,
+   "repairs": 0,
+   "cost_usd": 5.3414377,
+   "gap_talk": [
+    0.10846032021391831,
+    0.08907077500337042,
+    0.1273375910488233
+   ],
+   "gap_rule": [
+    0.005679188636245204,
+    -0.018931960003958838,
+    0.03034729152414659
+   ],
+   "rule_minus_talk": [
+    -0.1027811315776731,
+    -0.13443487785097774,
+    -0.07076599781032258
+   ],
+   "gap_talk_pct_of_mean_utility": 17.05563356803979,
+   "gap_rule_pct_of_mean_utility": 0.893065410027656,
+   "small_share_given_deal": [
+    0.5432225635561814,
+    0.5350479906312785,
+    0.5512182134513288
+   ],
+   "efficiency_talk": [
+    0.9046686878542174,
+    0.8979357911534233,
+    0.9111559213509404
+   ],
+   "efficiency_rule": [
+    0.985265294177297,
+    0.9815350464403703,
+    0.9885179963293235
+   ],
+   "n_talk": 160,
+   "n_rule": 160
+  },
+  "deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol": {
+   "games": 150,
+   "failed": 0,
+   "deal_rate": 0.92,
+   "mean_turns": 9.653333333333334,
+   "repairs": 5,
+   "cost_usd": 3.0307250761,
+   "gap_talk": [
+    0.18398880214092792,
+    0.157704879501237,
+    0.21080831662364605
+   ],
+   "gap_rule": [
+    0.04081107363737929,
+    0.012572289788737355,
+    0.06937799935761346
+   ],
+   "rule_minus_talk": [
+    -0.1428540182830015,
+    -0.18158637838632047,
+    -0.104487176173324
+   ],
+   "gap_talk_pct_of_mean_utility": 31.29563127479951,
+   "gap_rule_pct_of_mean_utility": 6.941771986241987,
+   "small_share_given_deal": [
+    0.581601618846352,
+    0.5697747236272752,
+    0.5937817150460989
+   ],
+   "efficiency_talk": [
+    0.8327371355598285,
+    0.7907644481795636,
+    0.8704211247588208
+   ],
+   "efficiency_rule": [
+    0.9800940584596821,
+    0.975121952124558,
+    0.9847542866073985
+   ],
+   "n_talk": 150,
+   "n_rule": 149
+  }
+ },
+ "tests": {
+  "H7|anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5": {
+   "p": 0.9485051494850515,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "H6|anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5": {
+   "p": 0.9995000499950005,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "H6|anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "H7|anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "H6|deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "reject": false
+  },
+  "H7|deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "reject": false
+  }
+ },
+ "exploratory": {
+  "anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5": {
+   "small_first_offer": [
+    0.7840799758904391,
+    0.7701424307778881,
+    0.7980478253199323
+   ],
+   "big_first_offer": [
+    0.829786043780605,
+    0.8220758999653105,
+    0.8372038624846433
+   ],
+   "small_concession": [
+    0.1409474690658842,
+    0.12384477767601726,
+    0.1582880158414187
+   ],
+   "big_concession": [
+    0.21745725736049568,
+    0.20473919594241735,
+    0.23069615825951628
+   ],
+   "small_accepts": 69,
+   "big_accepts": 91,
+   "deals": 160,
+   "no_deal": 0,
+   "no_deal_walk_away": 0,
+   "complete_pair_games": 160,
+   "gap_talk_complete_pairs": 0.030803720404445484,
+   "efficiency_talk_study_b_pairs": 0.8922941349405922,
+   "accepts_by_position": {
+    "small_as_opener": [
+     51,
+     80
+    ],
+    "small_as_second": [
+     18,
+     80
+    ],
+    "big_as_opener": [
+     62,
+     80
+    ],
+    "big_as_second": [
+     29,
+     80
+    ]
+   },
+   "gap_rule_all_cases": [
+    0.005980184718812566,
+    -0.018057240920312224,
+    0.03023919959907702
+   ]
+  },
+  "anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5": {
+   "small_first_offer": [
+    0.8053772118468169,
+    0.7951535785947832,
+    0.8156990940000672
+   ],
+   "big_first_offer": [
+    0.8019220269526108,
+    0.7922215889405543,
+    0.8113716884989479
+   ],
+   "small_concession": [
+    0.11522625887549927,
+    0.09911333204265847,
+    0.1316813944989924
+   ],
+   "big_concession": [
+    0.22023139419521165,
+    0.20321193577796462,
+    0.23718813615700085
+   ],
+   "small_accepts": 63,
+   "big_accepts": 97,
+   "deals": 160,
+   "no_deal": 0,
+   "no_deal_walk_away": 0,
+   "complete_pair_games": 160,
+   "gap_talk_complete_pairs": 0.10846032021391831,
+   "efficiency_talk_study_b_pairs": 0.9026428361197467,
+   "accepts_by_position": {
+    "small_as_opener": [
+     49,
+     80
+    ],
+    "small_as_second": [
+     14,
+     80
+    ],
+    "big_as_opener": [
+     66,
+     80
+    ],
+    "big_as_second": [
+     31,
+     80
+    ]
+   },
+   "gap_rule_all_cases": [
+    0.005679188636245204,
+    -0.018931960003958838,
+    0.03034729152414659
+   ]
+  },
+  "deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol": {
+   "small_first_offer": [
+    0.7859015954955766,
+    0.774146068198927,
+    0.7966530963701454
+   ],
+   "big_first_offer": [
+    0.7944211775064232,
+    0.7842569798576094,
+    0.8042573181473402
+   ],
+   "small_concession": [
+    0.04607555717774399,
+    0.02902339842389462,
+    0.06263840149748653
+   ],
+   "big_concession": [
+    0.25338456471698806,
+    0.23195571590028036,
+    0.27490926733713006
+   ],
+   "small_accepts": 56,
+   "big_accepts": 82,
+   "deals": 138,
+   "no_deal": 12,
+   "no_deal_walk_away": 0,
+   "complete_pair_games": 140,
+   "gap_talk_complete_pairs": 0.18280136120158202,
+   "efficiency_talk_study_b_pairs": 0.8465830030804581,
+   "accepts_by_position": {
+    "small_as_opener": [
+     10,
+     74
+    ],
+    "small_as_second": [
+     46,
+     64
+    ],
+    "big_as_opener": [
+     18,
+     64
+    ],
+    "big_as_second": [
+     64,
+     74
+    ]
+   },
+   "gap_rule_all_cases": [
+    0.03535411110382114,
+    0.0074952696647032505,
+    0.06291025980161907
+   ]
+  }
+ }
+}
