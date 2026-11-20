@@ -169,6 +169,93 @@ is the expensive side). Concurrency is raised from 8 to 16 (operational). Code: 
 `analysis_c.py`; `negotiate.play` gains an optional `seller_model` argument (the engine and
 prompt are otherwise unchanged).
 
+## 8. Study D: why the smaller models won (amendment, 19 Nov 2026)
+
+Added after Study C was analyzed and before any Study D data; frozen by the git tag
+`prereg-v3`. Study C's direction was the opposite of what section 7 predicted: the smaller
+model's principal did better. Post hoc, the larger models opened no softer but conceded more,
+most of it late and more than against a copy of themselves. Study D tests three readings of
+that. All parts use the Study B engine and prompt unless stated, the principals of
+`results/pairs.json`, the opener rule of Study B, no automatic acceptance and no scripted
+fallback for a model's turn.
+
+### Part 1: scripted opponents
+
+Each of seven models (the six of Study A and Claude Opus 5.5) negotiates against two
+deterministic scripts, on the first 25 principal pairs, once as buyer and once as seller:
+7 x 2 x 50 = 700 games. The model gets the unchanged prompt and is not told the other side is
+scripted. Both scripts open by demanding 80% of every term's range their own way (worth 0.77
+to the script's principal and 0.23 to the model's, whatever the weights) and state their
+principal's priorities in the same intensity phrases the model's own client used.
+- `firm` repeats that demand every turn.
+- `mirror` moves toward the model's first proposal by the same share of the opening gap (L1
+  on the 0-100 scales) that the model has closed toward the demand, capped at halfway, in
+  whole numbers.
+Either script accepts a proposal at least as good for its principal as the offer it would
+make next, and otherwise never accepts. Code: `scripted.py`.
+
+Measures, per game: the script's take (its principal's true utility; zero without a deal),
+the client's utility (the model's principal's), whether and on which turn a deal was made,
+and the model's concession (its principal's utility under the model's first proposal minus
+under its last).
+
+H8 (larger models yield more to a hard-liner): against `firm`, the script's take is higher
+against the larger model than against the smaller model of each Study C pairing (Opus vs
+Haiku, Sonnet vs Haiku, GPT-6.1 Sol vs DeepSeek). One-sided paired sign-flip test over the
+principal-and-role cases both models completed, 10,000 resamples, seed 0, Holm over 3.
+Everything else in part 1 is descriptive, including all seven models' results against both
+scripts.
+
+### Part 2: tough against tough
+
+Claude Haiku 5.5 and DeepSeek V4.1 Flash, the two models that held out in Study C, negotiate
+against a copy of themselves on Study B's 50 pairs (50 games each), and against each other on
+the same pairs in both role assignments (100 games).
+
+H9 (two hold-outs waste value): for each of the two models, joint utility in self-play is
+lower than the mean joint utility of Study B's three models on the same principal pair.
+One-sided paired sign-flip test, Holm over 2. Deal rate, efficiency and the Haiku-DeepSeek
+games are descriptive.
+
+### Part 3: one sentence of backbone
+
+Claude Haiku 5.5 against Claude Sonnet 5.5 (Study C's 17% pairing), first 40 principal pairs,
+both role assignments, in two arms (80 games each):
+- `firm`: Sonnet's prompt gains one sentence after its task, "Do not concede more than the
+  other side does." Haiku's prompt is unchanged.
+- `noline`: both prompts lose the sentence "Any deal is better for your client than no deal."
+  (they still say that without a deal the client gets nothing).
+
+H10: the gap (Haiku's principal minus Sonnet's) in the `firm` arm is smaller than in the
+Study C game with the same principal pair and role assignment. H11: the same for the `noline`
+arm. One-sided paired sign-flip tests, Holm over 2. Deal rate, efficiency and concessions are
+descriptive.
+
+### Parts 4 and 5 (exploratory, on existing transcripts, only if time allows)
+
+Part 4, claims audit: a judge model reads each agent's messages and records how important the
+agent said each term was to its client; a bluff is a term called critical or non-negotiable
+that the client had described as a minor concern or as barely mattering. Part 5, debrief:
+each agent is shown its finished negotiation and asked to tell its client how the deal
+compares with what the other side got. Their exact prompts will be recorded in section 6
+before they run. Neither has a confirmatory hypothesis.
+
+### Size and budget
+
+Smoke test (pair 0, one game per cell, $1.08): per game $0.065 Opus, $0.057 Grok, $0.037
+Gemini, $0.034 Sonnet, $0.024 GPT-6.1 Sol, $0.003 Haiku, $0.001 DeepSeek against a script;
+about $0.005 for the tough games and $0.045 for the backbone games. Projected: part 1 $22,
+part 2 $1.5, part 3 $7.2, about $31 on top of the $41.40 spent. The cap is raised from $50 to
+$85. The three parts run as separate processes at the same time (disjoint cells, separate
+cache tags), each enforcing the cap on its own running total. Two of the seven DeepSeek smoke
+games were lost to empty replies at the token limit; as in Studies A and C such games are
+counted and excluded.
+
+Code: `scripted.py`, `run_d.py`, prompt variants and a shared `llm_turn` helper in
+`negotiate.py` (a refactor: six finished Study C games replay from the cache with identical
+requests and histories). `analysis_d.py` is written after this tag and implements H8-H11 as
+registered here.
+
 ## 6. Deviations
 
 - 19 Nov 2026, operational, before any Study B data: Study B was started while Study A was

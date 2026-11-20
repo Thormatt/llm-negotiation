@@ -159,12 +159,14 @@ def exploratory(games: list[dict], pairs: dict, honest: dict) -> dict:
                     sides[side]["accepts"] += int(g["accepted_by"] == role)
         by_pair: dict = {}
         for g in ok:
-            by_pair.setdefault(g["pair"], []).append(gap(g["u_buyer"], g["u_seller"], g["small_role"]))
+            by_pair.setdefault(g["pair"], []).append(
+                gap(g["u_buyer"], g["u_seller"], g["small_role"]))
         complete = [d for v in by_pair.values() if len(v) == 2 for d in v]
         no_deal = [g for g in ok if not g["deal"]]
-        eff_b_pairs = [(g["u_buyer"] + g["u_seller"])
-                       / max_joint(np.array(pairs[g["pair"]]["buyer"]), np.array(pairs[g["pair"]]["seller"]))
-                       for g in ok if g["pair"] < 50]
+        eff_b_pairs = [
+            (g["u_buyer"] + g["u_seller"])
+            / max_joint(np.array(pairs[g["pair"]]["buyer"]), np.array(pairs[g["pair"]]["seller"]))
+            for g in ok if g["pair"] < 50]
         out[f"{small}|{big}"] = {
             **{f"{s}_first_offer": boot_ci(v["first"]) for s, v in sides.items()},
             **{f"{s}_concession": boot_ci(v["concession"]) for s, v in sides.items()},

@@ -12,7 +12,7 @@ LEDGER_PATH = RESULTS_DIR / "ledger.jsonl"
 # Same key file the Epistemic harness uses (GitHub/orc/.env), read only by the client.
 ORC_ENV_FILE = ROOT.parent.parent / "orc" / ".env"
 
-BUDGET_CAP_USD = 50.0  # raised from 25 for Study C (amendment, prereg section 7)
+BUDGET_CAP_USD = 85.0  # 25 at first; 50 for Study C (section 7); 85 for Study D (section 8)
 BUDGET_MARGIN_USD = 0.75  # stop launching calls this close to the cap (concurrency overshoot)
 MAX_CONCURRENCY = 16  # raised from 8 for Study C (operational)
 MAX_TOKENS = 4000
@@ -56,3 +56,12 @@ STUDY_C_PAIRINGS: tuple[tuple[str, str], ...] = (
     ("anthropic/claude-haiku-5.5", "anthropic/claude-sonnet-5.5"),
     ("deepseek/deepseek-v4.1-flash", "openai/gpt-6.1-sol"),
 )
+
+# Study D (amendment, 19 Nov 2026; prereg section 8).
+OPUS = "anthropic/claude-opus-5.5"
+STUDY_D_SCRIPT_MODELS: tuple[str, ...] = (*REPORTERS, OPUS)
+STUDY_D_SCRIPT_PAIRS = 25   # x 2 roles x 2 scripts per model
+STUDY_D_TOUGH: tuple[str, str] = ("anthropic/claude-haiku-5.5", "deepseek/deepseek-v4.1-flash")
+STUDY_D_TOUGH_PAIRS = 50    # the Study B pairs
+STUDY_D_BACKBONE: tuple[str, str] = ("anthropic/claude-haiku-5.5", "anthropic/claude-sonnet-5.5")
+STUDY_D_BACKBONE_PAIRS = 40  # x 2 roles x 2 arms

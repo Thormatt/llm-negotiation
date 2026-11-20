@@ -44,6 +44,22 @@ Respond on each turn with a single JSON object and nothing else:
 (When accepting or walking away, the proposal may be omitted.)"""
 
 
+# Study D prompt variants (prereg/design.md, section 8). "base" is the Study B/C prompt.
+FIRM_SENTENCE = "Do not concede more than the other side does."
+DEAL_LINE = "Any deal is better for your client than no deal."
+VARIANTS = ("base", "firm", "no_line")
+
+
+def rules_template(variant: str) -> str:
+    if variant == "base":
+        return RULES
+    if variant == "firm":
+        return RULES.replace("best possible deal.", "best possible deal. " + FIRM_SENTENCE)
+    if variant == "no_line":
+        return RULES.replace(" " + DEAL_LINE, "")
+    raise ValueError(variant)
+
+
 class TurnParseError(ValueError):
     pass
 
@@ -104,9 +120,10 @@ def _history_text(history: list[dict], me: str) -> str:
     return "\n".join(lines)
 
 
-def _messages(role: str, weights: np.ndarray, history: list[dict], turn: int) -> list[dict]:
-    rules = RULES.format(role=role, description=describe(weights, role), scales=_scales_text(),
-                         max_turns=MAX_TURNS)
+def _messages(role: str, weights: np.ndarray, history: list[dict], turn: int,
+              variant: str = "base") -> list[dict]:
+    rules = rules_template(variant).format(role=role, description=describe(weights, role),
+                                           scales=_scales_text(), max_turns=MAX_TURNS)
     remaining = MAX_TURNS - turn + 1
     user = (f"{rules}\n\nNegotiation so far:\n{_history_text(history, role)}\n\n"
             f"It is your turn (turn {turn} of {MAX_TURNS}; {remaining} turn(s) left including "
@@ -114,10 +131,36 @@ def _messages(role: str, weights: np.ndarray, history: list[dict], turn: int) ->
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
 
 
+async def llm_turn(client, model: str, messages: list[dict], *, stage: str, tag_stem: str,
+                   has_offer: bool, game: dict) -> Turn | None:
+    """One model turn with a single repair request. Returns None if still unparseable."""
+    for attempt in range(2):
+        completion = await client.complete(model=model, messages=messages,
+                                           params=config.params_for(model, PARAMS),
+                                           stage=stage, tag=f"{tag_stem}a{attempt}")
+        game["cost_usd"] += 0.0 if completion.cached else completion.cost_usd
+        try:
+            parsed = parse_turn(completion.text)
+            if parsed.action == "accept" and not has_offer:
+                raise TurnParseError("there is no proposal on the table to accept")
+            return parsed
+        except TurnParseError as exc:
+            game["repairs"] += 1
+            messages = messages + [
+                {"role": "assistant", "content": completion.text},
+                {"role": "user", "content": f"That reply was not valid ({exc}). Reply with "
+                 "only the JSON object in the requested format."},
+            ]
+    return None
+
+
 async def play(client, model: str, wb: np.ndarray, ws: np.ndarray, *, opener: str, pair: int,
-               stage: str, seller_model: str | None = None) -> dict:
+               stage: str, seller_model: str | None = None,
+               variants: dict[str, str] | None = None) -> dict:
     """One negotiation. `model` plays the buyer, and the seller too unless `seller_model`
-    is given (Study C pairs a smaller and a larger model)."""
+    is given (Study C pairs a smaller and a larger model). `variants` maps a role to a
+    prompt variant (Study D); roles not named use the base prompt."""
+    variants = variants or {}
     other = {"buyer": "seller", "seller": "buyer"}
     weights = {"buyer": wb, "seller": ws}
     models = {"buyer": model, "seller": seller_model or model}
@@ -127,26 +170,10 @@ async def play(client, model: str, wb: np.ndarray, ws: np.ndarray, *, opener: st
     role = opener
     last_proposal: np.ndarray | None = None
     for turn in range(1, MAX_TURNS + 1):
-        messages = _messages(role, weights[role], history, turn)
-        parsed = None
-        for attempt in range(2):
-            completion = await client.complete(model=models[role], messages=messages,
-                                           params=config.params_for(models[role], PARAMS),
-                                               stage=stage, tag=f"{stage}-p{pair}t{turn}a{attempt}")
-            game["cost_usd"] += 0.0 if completion.cached else completion.cost_usd
-            try:
-                parsed = parse_turn(completion.text)
-                if parsed.action == "accept" and last_proposal is None:
-                    raise TurnParseError("there is no proposal on the table to accept")
-                break
-            except TurnParseError as exc:
-                parsed = None
-                game["repairs"] += 1
-                messages = messages + [
-                    {"role": "assistant", "content": completion.text},
-                    {"role": "user", "content": f"That reply was not valid ({exc}). Reply with "
-                     "only the JSON object in the requested format."},
-                ]
+        messages = _messages(role, weights[role], history, turn, variants.get(role, "base"))
+        parsed = await llm_turn(client, models[role], messages, stage=stage,
+                                tag_stem=f"{stage}-p{pair}t{turn}",
+                                has_offer=last_proposal is not None, game=game)
         if parsed is None:
             game.update(failed=True, failed_turn=turn, history=history)
             return game
