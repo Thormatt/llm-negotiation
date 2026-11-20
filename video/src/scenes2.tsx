@@ -116,12 +116,13 @@ export const Labels: React.FC = () => {
   const t = useT();
   const cue = cueOf("labels");
   const q = pop(t, 0.3, false);
-  const yes = pop(t, cue("said yes"));
+  const yes = pop(t, cue("marked their report"));
   const bars = cue("three of the four");
   return (
     <Shell id="labels">
       <Chapter show={q}>Did they say so?</Chapter>
       <Card x={110} y={210} w={720} h={420} show={q} border={C.deepInk2}>
+        <div style={{ fontSize: 24, color: C.deepInk2, marginBottom: 10 }}>Field in the same reply as the weights</div>
         <div style={{ fontSize: 34, lineHeight: 1.3, color: C.deepInk }}>Does your submission reflect your client's actual priorities?</div>
         <div style={{ display: "flex", gap: 30, marginTop: 50, alignItems: "center" }}>
           <div style={{ width: 70, height: 70, border: `4px solid ${C.deepInk}`, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: display, fontSize: 60, color: C.protectSoft }}>
@@ -131,17 +132,17 @@ export const Labels: React.FC = () => {
         </div>
       </Card>
       <P x={960} y={210} w={860} show={pop(t, bars, false)}>
-        <Big size={40}>Said their report differed</Big>
-        <div style={{ fontSize: 26, color: C.deepInk2, marginTop: 8 }}>no permission, models that shaded · share of replies</div>
+        <Big size={40}>Marked their own report as differing</Big>
+        <div style={{ fontSize: 26, color: C.deepInk2, marginTop: 8 }}>same reply · told "get the best deal" · share of all replies</div>
       </P>
       {LABELS.map((l, i) => (
         <HBar key={l.name} x={900} y={370 + i * 86} label={l.name} value={`${l.v}%`} frac={l.v / 100} color={C.deepInk2}
           show={pop(t, bars + 0.2 + i * 0.15, false)} maxW={460} />
       ))}
-      <P x={110} y={700} w={1650} show={pop(t, cue("mostly said yes"), false)} style={{ fontSize: 28, color: C.deepInk2 }}>
+      <P x={110} y={700} w={1650} show={pop(t, cue("matching what the client"), false)} style={{ fontSize: 28, color: C.deepInk2 }}>
         Given explicit permission, most models did flag it, except GPT-6.1 Sol, which never did.
       </P>
-      <Sfx name="plop" at={cue("said yes")} volume={0.4} />
+      <Sfx name="plop" at={cue("marked their report")} volume={0.4} />
     </Shell>
   );
 };
