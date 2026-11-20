@@ -306,3 +306,17 @@ registered here.
   moves last), and the rule gap over every principal pair and role with both honest reports,
   not only completed games (DeepSeek-GPT: 6.0% of mean utility on 159 cases, against 6.9%
   on the 149 games).
+- 19 Nov 2026, Study D parts 4 and 5, recorded before either runs on study data: the prompts
+  are `DEBRIEF` and `AUDIT` in `extras_d.py` as committed with this entry. Both run on every
+  completed Study C game (the debrief only on games that ended in a deal), once for each side.
+  Debrief: the agent's own model is shown its prompt and the finished negotiation and returns
+  a note to its client, its estimate of its client's share of the deal's value (0-100) and a
+  1-10 rating; the estimate is compared with the true share of joint utility. Audit: Gemini 4
+  Argon, which did not negotiate in Study C, reads one side's messages and labels each term
+  as critical, important, flexible or unstated for that side; a bluff is "critical" on a term
+  the client had described as a minor concern or as barely mattering. One repair request, as
+  elsewhere. Smoke test on three games: $0.055, all twelve replies valid. Projected cost about
+  $8.5. Exploratory; no confirmatory hypothesis.
+- 19 Nov 2026, analysis: `analysis_d.py` was written after the `prereg-v3` tag while the
+  Study D runs were in progress and before any of their output files existed; it implements
+  H8-H11 as registered in section 8.
