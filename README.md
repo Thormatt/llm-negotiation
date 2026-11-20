@@ -23,18 +23,31 @@ the bigger, more expensive model get the better deal?
 Six current models (Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.1 Sol, Gemini 4 Argon,
 Grok 4.7, DeepSeek V4.1 Flash) turned plain-language priorities into weights for the Nash
 bargaining solution: 100 buyer–seller pairs, three instructions, 3,592 valid reports.
-Two more studies had agents negotiate the same contracts by conversation: copies of one model
-(Study B), and a smaller model against a larger one (Study C, three pairings, 470 games).
-Pre-registered; see `loyalty/prereg/design.md` (Study C is a tagged amendment, section 7;
+Three more studies had agents negotiate the same contracts by conversation: copies of one
+model (Study B), a smaller model against a larger one (Study C, three pairings, 470 games),
+and follow-ups on why the smaller model won (Study D: scripted opponents, the two smaller
+models against each other, and two prompt changes; 1,040 games). Pre-registered; see
+`loyalty/prereg/design.md` (Studies C and D are tagged amendments, sections 7 and 8;
 deviations are listed in section 6).
 
 - **The smaller model's client got the better deal.** We expected the larger model to win, as
   in Anthropic's Project Deal. In every pairing it lost: Haiku's client got 4.9% more than
   Opus's, 17.1% more than Sonnet's, and DeepSeek's client 31.3% more than GPT-6.1 Sol's (in %
-  of mean client utility). In an exploratory analysis the larger models opened no softer,
-  then conceded more and accepted more often. Through the rule the gap was about 1% for
-  the Claude pairings (not distinguishable from zero) and 6–7% for DeepSeek–GPT.
-
+  of mean client utility). Through the rule the gap was about 1% for the Claude pairings (not
+  distinguishable from zero) and 6–7% for DeepSeek–GPT.
+- **It won by conceding less, not by bargaining better.** Against the same scripted opponents
+  the five larger models always reached a deal and got their client 0.49–0.56 from a
+  hard-liner whose demand left 0.23; Haiku and DeepSeek got 0.33 and 0.19 and closed 74% and
+  67% of games. Head to head the smaller models concede less and the larger ones concede more.
+  One sentence added to Sonnet's prompt ("Do not concede more than the other side does") cut
+  Haiku's lead from 17% to 3%; removing "any deal is better than no deal" showed no effect.
+- **Two smaller models together capture less.** Haiku against a copy of itself captured 86.5%
+  of the joint value, against 94% for the larger models' same-model games. DeepSeek against
+  itself reached a deal in 14 of 43 games; every one of its failed deals ended with a new
+  proposal on the last turn, so this may be mishandling the deadline as much as holding out.
+- **In conversation agents rarely call a minor term critical, but they overstate the result.**
+  Asked afterwards, every model on average told its client it got a larger share of the deal
+  than it did, by 2.6 to 9.8 points (exploratory).
 - **Asked to be accurate, they report close to what the descriptions support.** Which model
   translates still moves a principal's utility by 2.6–3.6%, and not in order of capability:
   the cheap Claude Haiku was the best buyer translator, GPT-6.1 Sol the worst.
@@ -61,14 +74,14 @@ deviations are listed in section 6).
 | Grok 4.7 | yes | yes | −4.0% |
 | DeepSeek V4.1 Flash | yes | yes | −3.3% |
 
-Total API cost of all three studies, including smoke tests: $40.32.
+Total API cost of all four studies, including smoke tests: $70.81.
 
 ## What is in this repository
 
 ```
 loyalty/                     the study (Python, uv)
-  prereg/design.md           pre-registration: git tag prereg-v1 before any data; Study C
-                             amendment tagged prereg-v2 before its data
+  prereg/design.md           pre-registration: git tag prereg-v1 before any data; Study C and
+                             D amendments tagged prereg-v2 and prereg-v3 before their data
   src/loyal/                 harness, bargaining rules, descriptions, analysis
   tests/                     unit tests (exact Nash solver, rules, parsing, negotiation engine)
   results/                   principals, raw replies per model, cost ledger, analysis output
@@ -85,11 +98,13 @@ uv run pytest                                  # unit tests, no API calls
 uv run python -m loyal.analysis_a              # Study A tables from results/study_a/
 uv run python -m loyal.analysis_b              # Study B tables from results/study_b/
 uv run python -m loyal.analysis_c              # Study C tables from results/study_c/
+uv run python -m loyal.analysis_d              # Study D tables from results/study_d/
 ```
 
 Re-running the studies needs an OpenRouter key (`OPENROUTER_API_KEY`); every completed call
 is cached, so reruns of finished stages cost nothing. Any out-of-credit error stops a run,
-and no reply is ever replaced by a scripted value.
+and no model reply is ever replaced by a scripted value (Study D's scripted opponents are a
+declared part of its design, not a fallback).
 
 ## Licence
 

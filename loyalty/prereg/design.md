@@ -320,3 +320,23 @@ registered here.
 - 19 Nov 2026, analysis: `analysis_d.py` was written after the `prereg-v3` tag while the
   Study D runs were in progress and before any of their output files existed; it implements
   H8-H11 as registered in section 8.
+- 19 Nov 2026, Study D, parts 1-3: 20 games were lost to calls that returned empty text at
+  the token limit and are excluded: DeepSeek 7 of 50 self-play games, 5 of 100 against Haiku
+  and 7 of 100 scripted games (1 against firm, 6 against mirror), and Gemini 1 scripted game.
+  Paired tests use the cases both models completed. H8 is supported as registered, but for a
+  reason the amendment did not anticipate: the firm script's principal gets more against the
+  larger models because they always close, by proposing trades the script accepts, not because
+  they give more away; their own clients also do better than the smaller models' clients.
+  The three parts ran as separate processes; spend after them was $63.16 of the $85 cap.
+- 19 Nov 2026, Study D, parts 4 and 5: all 916 debrief replies and 940 audit labels were
+  valid ($5.60 and $2.05; total spend $70.81 of the $85 cap). A hand check of seven flagged
+  bluffs found about half to be clear cases, so the audit's counts are upper bounds on clear
+  bluffs. An earlier keyword count on the same transcripts (not part of the study) had
+  suggested far more; it matched words within a sentence and is not reported.
+- 19 Nov 2026, Study D, after an independent review: `final_turn()` in `analysis_d.py` was
+  added (exploratory). All 49 model-against-model games without a deal in Studies C and D
+  ended with DeepSeek making a new proposal on the tenth turn, when nothing can be accepted;
+  the paper therefore no longer reads DeepSeek's failed deals as holding out. The audit also
+  now counts "critical" claims on terms the client said mattered "a fair amount". The judge's
+  misses were not checked, so the earlier note that its counts are upper bounds holds only for
+  the flagged cases.

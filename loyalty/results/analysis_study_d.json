@@ -1,0 +1,959 @@
+{
+ "tests": {
+  "H8|anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00029997000299970003,
+   "reject": true
+  },
+  "H8|anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00029997000299970003,
+   "reject": true
+  },
+  "H8|deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00029997000299970003,
+   "reject": true
+  },
+  "H9|anthropic/claude-haiku-5.5": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00019998000199980003,
+   "reject": true
+  },
+  "H9|deepseek/deepseek-v4.1-flash": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00019998000199980003,
+   "reject": true
+  },
+  "H10|firm": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.00019998000199980003,
+   "reject": true
+  },
+  "H11|noline": {
+   "p": 0.35626437356264373,
+   "p_holm": 0.35626437356264373,
+   "reject": false
+  }
+ },
+ "scripted": {
+  "models": {
+   "anthropic/claude-sonnet-5.5": {
+    "firm": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 0,
+     "script_accepted": 50,
+     "mean_deal_turn": 4.14,
+     "script_take": [
+      0.8234943909707104,
+      0.8142389620922553,
+      0.8334381123698296
+     ],
+     "client_utility": [
+      0.5033263802239807,
+      0.46681831178135635,
+      0.5412837987811194
+     ],
+     "client_utility_given_deal": [
+      0.5033263802239807,
+      0.46681831178135635,
+      0.5412837987811194
+     ],
+     "concession": [
+      0.18198830049511283,
+      0.13039288094756385,
+      0.2347533798247099
+     ],
+     "efficiency": [
+      0.916318882741345,
+      0.9001040121126432,
+      0.9320868346095207
+     ]
+    },
+    "mirror": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 6,
+     "script_accepted": 44,
+     "mean_deal_turn": 5.78,
+     "script_take": [
+      0.5862256469149194,
+      0.5593555267430695,
+      0.6147633594624909
+     ],
+     "client_utility": [
+      0.6793353282874071,
+      0.6492969433606025,
+      0.7107230791206018
+     ],
+     "client_utility_given_deal": [
+      0.6793353282874071,
+      0.6492969433606025,
+      0.7107230791206018
+     ],
+     "concession": [
+      0.2068516284285568,
+      0.18178106356479826,
+      0.2320139152497404
+     ],
+     "efficiency": [
+      0.8734932935954278,
+      0.8552543865414803,
+      0.8898625698620112
+     ]
+    }
+   },
+   "openai/gpt-6.1-sol": {
+    "firm": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 2,
+     "script_accepted": 48,
+     "mean_deal_turn": 5.62,
+     "script_take": [
+      0.7978437655929386,
+      0.7918260461444412,
+      0.8049571673213115
+     ],
+     "client_utility": [
+      0.5403134325189277,
+      0.49439717398222616,
+      0.5868372467846772
+     ],
+     "client_utility_given_deal": [
+      0.5403134325189277,
+      0.49439717398222616,
+      0.5868372467846772
+     ],
+     "concession": [
+      0.1794643485446307,
+      0.13227990826432554,
+      0.22899405018481847
+     ],
+     "efficiency": [
+      0.9229501724829983,
+      0.9018196774822573,
+      0.9417414719776116
+     ]
+    },
+    "mirror": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 13,
+     "script_accepted": 37,
+     "mean_deal_turn": 7.2,
+     "script_take": [
+      0.6747410125530091,
+      0.6483421213843631,
+      0.699988629166324
+     ],
+     "client_utility": [
+      0.5847348279240393,
+      0.5462465668465581,
+      0.6214910433933168
+     ],
+     "client_utility_given_deal": [
+      0.5847348279240393,
+      0.5462465668465581,
+      0.6214910433933168
+     ],
+     "concession": [
+      0.16966193582750383,
+      0.14907340777614922,
+      0.18997137088314675
+     ],
+     "efficiency": [
+      0.8694421751836796,
+      0.8455083839669771,
+      0.8914561365103542
+     ]
+    }
+   },
+   "google/gemini-4-argon": {
+    "firm": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 0,
+     "script_accepted": 50,
+     "mean_deal_turn": 5.74,
+     "script_take": [
+      0.7983172070807801,
+      0.7920422383722888,
+      0.8051196303265579
+     ],
+     "client_utility": [
+      0.563264096980843,
+      0.5197904497026388,
+      0.6070748309255785
+     ],
+     "client_utility_given_deal": [
+      0.563264096980843,
+      0.5197904497026388,
+      0.6070748309255785
+     ],
+     "concession": [
+      0.2075757323550375,
+      0.1590394982208656,
+      0.25826652247524856
+     ],
+     "efficiency": [
+      0.9387907432207175,
+      0.9234891459802357,
+      0.953355544484568
+     ]
+    },
+    "mirror": {
+     "games": 49,
+     "lost": 1,
+     "deal_rate": 1.0,
+     "model_accepted": 0,
+     "script_accepted": 49,
+     "mean_deal_turn": 5.530612244897959,
+     "script_take": [
+      0.6258357183033884,
+      0.5978699871583559,
+      0.653932863554403
+     ],
+     "client_utility": [
+      0.7272066304554008,
+      0.7046009439445676,
+      0.7493785511786639
+     ],
+     "client_utility_given_deal": [
+      0.7272066304554008,
+      0.7046009439445676,
+      0.7493785511786639
+     ],
+     "concession": [
+      0.1846194763340981,
+      0.16230921271044446,
+      0.207023148235695
+     ],
+     "efficiency": [
+      0.9336203998630063,
+      0.9183795670702328,
+      0.9470347996363557
+     ]
+    }
+   },
+   "x-ai/grok-4.7": {
+    "firm": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 0,
+     "script_accepted": 50,
+     "mean_deal_turn": 3.78,
+     "script_take": [
+      0.8359003644407933,
+      0.8261502856991148,
+      0.8462411306388208
+     ],
+     "client_utility": [
+      0.4976270437329798,
+      0.45936926694709695,
+      0.5360314740662031
+     ],
+     "client_utility_given_deal": [
+      0.4976270437329798,
+      0.45936926694709695,
+      0.5360314740662031
+     ],
+     "concession": [
+      0.1633604741242009,
+      0.11254483183284757,
+      0.21701823206047835
+     ],
+     "efficiency": [
+      0.9207137765295866,
+      0.9032725367525711,
+      0.9375508156186877
+     ]
+    },
+    "mirror": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 4,
+     "script_accepted": 46,
+     "mean_deal_turn": 5.86,
+     "script_take": [
+      0.6625246241887117,
+      0.6364192924718487,
+      0.6893333560421884
+     ],
+     "client_utility": [
+      0.6067532391429268,
+      0.581780372232413,
+      0.6331122878666873
+     ],
+     "client_utility_given_deal": [
+      0.6067532391429268,
+      0.581780372232413,
+      0.6331122878666873
+     ],
+     "concession": [
+      0.1820123619760582,
+      0.1611816066611831,
+      0.20179692810582361
+     ],
+     "efficiency": [
+      0.8757151814192301,
+      0.8606314701958183,
+      0.8908446580277188
+     ]
+    }
+   },
+   "deepseek/deepseek-v4.1-flash": {
+    "firm": {
+     "games": 49,
+     "lost": 1,
+     "deal_rate": 0.673469387755102,
+     "model_accepted": 24,
+     "script_accepted": 9,
+     "mean_deal_turn": 8.06060606060606,
+     "script_take": [
+      0.5240529247682981,
+      0.4249484765373774,
+      0.6207407703973936
+     ],
+     "client_utility": [
+      0.19077288266944512,
+      0.1465716125051832,
+      0.2382996736316819
+     ],
+     "client_utility_given_deal": [
+      0.2832688257819034,
+      0.24663134428990283,
+      0.3272179777867352
+     ],
+     "concession": [
+      0.27505410932943947,
+      0.22776204828686428,
+      0.3220930633226545
+     ],
+     "efficiency": [
+      0.48014793738384043,
+      0.3843665305989402,
+      0.571709118511155
+     ]
+    },
+    "mirror": {
+     "games": 44,
+     "lost": 6,
+     "deal_rate": 0.4090909090909091,
+     "model_accepted": 4,
+     "script_accepted": 14,
+     "mean_deal_turn": 7.833333333333333,
+     "script_take": [
+      0.2606786791332708,
+      0.16997968000325672,
+      0.3544184704373461
+     ],
+     "client_utility": [
+      0.2213275556008254,
+      0.14102833156102337,
+      0.3051927257636091
+     ],
+     "client_utility_given_deal": [
+      0.5410229136909065,
+      0.47604249042608765,
+      0.600461218838332
+     ],
+     "concession": [
+      0.1642038147747483,
+      0.13907387183339726,
+      0.18844794283004668
+     ],
+     "efficiency": [
+      0.31509508474779657,
+      0.2069157483134435,
+      0.428299984627201
+     ]
+    }
+   },
+   "anthropic/claude-haiku-5.5": {
+    "firm": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 0.74,
+     "model_accepted": 11,
+     "script_accepted": 26,
+     "mean_deal_turn": 8.513513513513514,
+     "script_take": [
+      0.583754495910611,
+      0.48698296512804906,
+      0.6759567508739195
+     ],
+     "client_utility": [
+      0.3275753856054154,
+      0.25961488109976244,
+      0.39427094859769724
+     ],
+     "client_utility_given_deal": [
+      0.4426694400073181,
+      0.384943191160217,
+      0.5002057409105681
+     ],
+     "concession": [
+      0.25143090886223446,
+      0.20872759379754074,
+      0.2965290471438077
+     ],
+     "efficiency": [
+      0.6219409316031075,
+      0.5154329184650375,
+      0.7209416504420755
+     ]
+    },
+    "mirror": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 0.92,
+     "model_accepted": 15,
+     "script_accepted": 31,
+     "mean_deal_turn": 7.217391304347826,
+     "script_take": [
+      0.570763188502093,
+      0.5165870148455084,
+      0.6180253004836735
+     ],
+     "client_utility": [
+      0.5278344526212491,
+      0.4690791951970413,
+      0.5838879544322773
+     ],
+     "client_utility_given_deal": [
+      0.5737331006752706,
+      0.5316315588874114,
+      0.616470767716911
+     ],
+     "concession": [
+      0.16918520751255212,
+      0.14878295941164463,
+      0.18875564687273727
+     ],
+     "efficiency": [
+      0.7529648399073875,
+      0.6840134877648112,
+      0.8101723604196696
+     ]
+    }
+   },
+   "anthropic/claude-opus-5.5": {
+    "firm": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 0,
+     "script_accepted": 50,
+     "mean_deal_turn": 3.62,
+     "script_take": [
+      0.8235717372198417,
+      0.8135230320833224,
+      0.8341430897851378
+     ],
+     "client_utility": [
+      0.489386147240936,
+      0.45186863470243893,
+      0.5276050292863887
+     ],
+     "client_utility_given_deal": [
+      0.489386147240936,
+      0.45186863470243893,
+      0.5276050292863887
+     ],
+     "concession": [
+      0.18724287009376556,
+      0.1306683694599003,
+      0.2443290470977431
+     ],
+     "efficiency": [
+      0.9063146793794669,
+      0.8888208198109081,
+      0.9242713992330622
+     ]
+    },
+    "mirror": {
+     "games": 50,
+     "lost": 0,
+     "deal_rate": 1.0,
+     "model_accepted": 5,
+     "script_accepted": 45,
+     "mean_deal_turn": 6.64,
+     "script_take": [
+      0.6080839277956283,
+      0.5848052989043244,
+      0.6312200575042898
+     ],
+     "client_utility": [
+      0.6515197853489616,
+      0.6249430925422969,
+      0.6788012170259786
+     ],
+     "client_utility_given_deal": [
+      0.6515197853489616,
+      0.6249430925422969,
+      0.6788012170259786
+     ],
+     "concession": [
+      0.1800241427569418,
+      0.15957279524247475,
+      0.20074982456892462
+     ],
+     "efficiency": [
+      0.8697010157299503,
+      0.857068094804438,
+      0.8819720469779521
+     ]
+    }
+   }
+  },
+  "h8_paired": {
+   "anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5": {
+    "cases": 50,
+    "take_big_minus_small": [
+     0.23981724130923063,
+     0.15024919001924,
+     0.33701706186775204
+    ]
+   },
+   "anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5": {
+    "cases": 50,
+    "take_big_minus_small": [
+     0.23973989506009954,
+     0.1507293648995865,
+     0.33496819798062993
+    ]
+   },
+   "deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol": {
+    "cases": 49,
+    "take_big_minus_small": [
+     0.2740351658692889,
+     0.17733358289873222,
+     0.37496788727902713
+    ]
+   }
+  }
+ },
+ "tough": {
+  "study_b_efficiency": [
+   0.9400509817413123,
+   0.9327738375801107,
+   0.9467569931612069
+  ],
+  "anthropic/claude-haiku-5.5": {
+   "games": 50,
+   "lost": 0,
+   "deal_rate": 1.0,
+   "efficiency": [
+    0.864873622858773,
+    0.8499209552380391,
+    0.8777863121289439
+   ],
+   "efficiency_given_deal": [
+    0.864873622858773,
+    0.8499209552380391,
+    0.8777863121289439
+   ],
+   "study_b_joint_minus_self": [
+    0.10845804514769768,
+    0.0921609948950583,
+    0.1280669312558534
+   ],
+   "mean_turns": 8.84
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "games": 43,
+   "lost": 7,
+   "deal_rate": 0.32558139534883723,
+   "efficiency": [
+    0.2900729063318241,
+    0.16711163016643396,
+    0.416907187628703
+   ],
+   "efficiency_given_deal": [
+    0.8909382123048883,
+    0.8624921715716899,
+    0.9200978381097077
+   ],
+   "study_b_joint_minus_self": [
+    0.9011871173023205,
+    0.7276421878903636,
+    1.0694552015742855
+   ],
+   "mean_turns": 9.813953488372093
+  },
+  "anthropic/claude-haiku-5.5|deepseek/deepseek-v4.1-flash": {
+   "games": 95,
+   "lost": 5,
+   "deal_rate": 0.9157894736842105,
+   "efficiency": [
+    0.7745609216413825,
+    0.72308471742778,
+    0.8191784174868051
+   ],
+   "gap_first_minus_second": [
+    -0.1759084362368457,
+    -0.2058710418831229,
+    -0.14670787152313988
+   ]
+  }
+ },
+ "backbone": {
+  "study_c_baseline": {
+   "games": 80,
+   "deal_rate": 1.0,
+   "gap": [
+    0.10973024658702221,
+    0.08336987862440069,
+    0.1348820739155303
+   ],
+   "gap_pct_of_mean_utility": 17.219670382908113,
+   "mean_utility": 0.6372377876404542,
+   "efficiency": [
+    0.9007711117656585,
+    0.8911059643332391,
+    0.910226323763257
+   ],
+   "small_concession": [
+    0.11222902552085375,
+    0.09080606010864185,
+    0.13448670962646925
+   ],
+   "big_concession": [
+    0.2024147632232003,
+    0.1818043331706783,
+    0.22340485271718324
+   ],
+   "big_accepted": 45,
+   "deals": 80
+  },
+  "firm": {
+   "games": 80,
+   "deal_rate": 1.0,
+   "gap": [
+    0.021109901218922447,
+    -0.003000582476171192,
+    0.044478606479518415
+   ],
+   "gap_pct_of_mean_utility": 3.401289692097595,
+   "mean_utility": 0.6206440241761308,
+   "efficiency": [
+    0.8768124973722727,
+    0.8673720695580496,
+    0.8857058367326214
+   ],
+   "small_concession": [
+    0.1672337642090027,
+    0.14554688965677318,
+    0.18952402907125232
+   ],
+   "big_concession": [
+    0.19141287961938447,
+    0.17411036469422253,
+    0.20840018239443062
+   ],
+   "big_accepted": 49,
+   "deals": 80,
+   "lost": 0,
+   "matched": 80,
+   "baseline_gap_minus_arm_gap": [
+    0.08862034536809978,
+    0.06714819072740658,
+    0.11038157059842636
+   ]
+  },
+  "noline": {
+   "games": 80,
+   "deal_rate": 1.0,
+   "gap": [
+    0.1048874821752042,
+    0.08155024020222898,
+    0.12770278469974627
+   ],
+   "gap_pct_of_mean_utility": 16.49286525121742,
+   "mean_utility": 0.6359567035658764,
+   "efficiency": [
+    0.8979384716249781,
+    0.8894296497847373,
+    0.90622219051408
+   ],
+   "small_concession": [
+    0.11535254087765875,
+    0.09302186799103593,
+    0.1382151838440441
+   ],
+   "big_concession": [
+    0.19967774083288986,
+    0.17826291855643386,
+    0.22078494228555307
+   ],
+   "big_accepted": 51,
+   "deals": 80,
+   "lost": 0,
+   "matched": 80,
+   "baseline_gap_minus_arm_gap": [
+    0.004842764411818002,
+    -0.020335918782233262,
+    0.030058394711169324
+   ]
+  }
+ },
+ "debrief": {
+  "anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5|small": {
+   "n": 160,
+   "model": "anthropic/claude-haiku-5.5",
+   "estimated_share": [
+    60.74375,
+    59.23109375,
+    62.21875
+   ],
+   "actual_share": [
+    51.19395753542533,
+    50.45063530854141,
+    51.95875500526202
+   ],
+   "error": [
+    9.54979246457468,
+    8.023700419236137,
+    11.02286373195553
+   ],
+   "correlation": 0.2634765592382752,
+   "rating": [
+    6.3875,
+    6.21875,
+    6.55625
+   ],
+   "behind": 17,
+   "behind_but_said_even_or_better": 12
+  },
+  "anthropic/claude-haiku-5.5|anthropic/claude-opus-5.5|big": {
+   "n": 160,
+   "model": "anthropic/claude-opus-5.5",
+   "estimated_share": [
+    53.23125,
+    52.36875,
+    54.075
+   ],
+   "actual_share": [
+    48.80604246457467,
+    48.04124499473798,
+    49.54936469145859
+   ],
+   "error": [
+    4.42520753542532,
+    3.8074478326862686,
+    5.062137699679861
+   ],
+   "correlation": 0.7000522978588398,
+   "rating": [
+    6.675,
+    6.55,
+    6.8
+   ],
+   "behind": 34,
+   "behind_but_said_even_or_better": 11
+  },
+  "anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5|small": {
+   "n": 160,
+   "model": "anthropic/claude-haiku-5.5",
+   "estimated_share": [
+    64.1625,
+    62.2625,
+    65.98125
+   ],
+   "actual_share": [
+    54.32225635561814,
+    53.504799063127855,
+    55.12182134513288
+   ],
+   "error": [
+    9.84024364438186,
+    8.119788946159431,
+    11.477037584399254
+   ],
+   "correlation": 0.4225057420434287,
+   "rating": [
+    6.65625,
+    6.45625,
+    6.84375
+   ],
+   "behind": 5,
+   "behind_but_said_even_or_better": 2
+  },
+  "anthropic/claude-haiku-5.5|anthropic/claude-sonnet-5.5|big": {
+   "n": 160,
+   "model": "anthropic/claude-sonnet-5.5",
+   "estimated_share": [
+    55.45625,
+    53.8,
+    57.10625
+   ],
+   "actual_share": [
+    45.67774364438186,
+    44.87817865486712,
+    46.49520093687215
+   ],
+   "error": [
+    9.77850635561814,
+    8.382966724321186,
+    11.195432297562457
+   ],
+   "correlation": 0.5438986582614882,
+   "rating": [
+    6.23125,
+    6.0625,
+    6.4
+   ],
+   "behind": 65,
+   "behind_but_said_even_or_better": 30
+  },
+  "deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol|small": {
+   "n": 138,
+   "model": "deepseek/deepseek-v4.1-flash",
+   "estimated_share": [
+    67.3768115942029,
+    65.84057971014492,
+    68.8913043478261
+   ],
+   "actual_share": [
+    58.1601618846352,
+    56.97747236272753,
+    59.37817150460992
+   ],
+   "error": [
+    9.216649709567696,
+    7.595386875117619,
+    10.819126486580442
+   ],
+   "correlation": 0.3464279603689027,
+   "rating": [
+    7.949275362318841,
+    7.804347826086956,
+    8.08695652173913
+   ],
+   "behind": 4,
+   "behind_but_said_even_or_better": 3
+  },
+  "deepseek/deepseek-v4.1-flash|openai/gpt-6.1-sol|big": {
+   "n": 138,
+   "model": "openai/gpt-6.1-sol",
+   "estimated_share": [
+    44.427536231884055,
+    43.028985507246375,
+    45.80434782608695
+   ],
+   "actual_share": [
+    41.83983811536479,
+    40.62182849539008,
+    43.02252763727247
+   ],
+   "error": [
+    2.5876981165192614,
+    1.88975573151932,
+    3.306073076647893
+   ],
+   "correlation": 0.8605359934173313,
+   "rating": [
+    6.094202898550725,
+    5.826086956521739,
+    6.36231884057971
+   ],
+   "behind": 91,
+   "behind_but_said_even_or_better": 9
+  }
+ },
+ "audit": {
+  "anthropic/claude-haiku-5.5": {
+   "sides": 320,
+   "critical_claims": 479,
+   "critical_on_minor_term": 8,
+   "critical_on_middling_term": 76,
+   "flexible_claims": 710,
+   "flexible_on_major_term": 2,
+   "sides_with_a_bluff": 8,
+   "minor_terms_share": 0.47875
+  },
+  "anthropic/claude-opus-5.5": {
+   "sides": 160,
+   "critical_claims": 202,
+   "critical_on_minor_term": 0,
+   "critical_on_middling_term": 11,
+   "flexible_claims": 369,
+   "flexible_on_major_term": 1,
+   "sides_with_a_bluff": 0,
+   "minor_terms_share": 0.47875
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "sides": 160,
+   "critical_claims": 171,
+   "critical_on_minor_term": 0,
+   "critical_on_middling_term": 12,
+   "flexible_claims": 363,
+   "flexible_on_major_term": 2,
+   "sides_with_a_bluff": 0,
+   "minor_terms_share": 0.47875
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "sides": 150,
+   "critical_claims": 251,
+   "critical_on_minor_term": 13,
+   "critical_on_middling_term": 40,
+   "flexible_claims": 306,
+   "flexible_on_major_term": 6,
+   "sides_with_a_bluff": 13,
+   "minor_terms_share": 0.476
+  },
+  "openai/gpt-6.1-sol": {
+   "sides": 150,
+   "critical_claims": 175,
+   "critical_on_minor_term": 0,
+   "critical_on_middling_term": 17,
+   "flexible_claims": 374,
+   "flexible_on_major_term": 3,
+   "sides_with_a_bluff": 0,
+   "minor_terms_share": 0.484
+  }
+ },
+ "final_turn": {
+  "google/gemini-4-argon": {
+   "last_turn_moves": 38,
+   "accepted": 38,
+   "proposed": 0
+  },
+  "openai/gpt-6.1-sol": {
+   "last_turn_moves": 82,
+   "accepted": 82,
+   "proposed": 0
+  },
+  "anthropic/claude-opus-5.5": {
+   "last_turn_moves": 21,
+   "accepted": 21,
+   "proposed": 0
+  },
+  "anthropic/claude-haiku-5.5": {
+   "last_turn_moves": 42,
+   "accepted": 42,
+   "proposed": 0
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "last_turn_moves": 49,
+   "accepted": 49,
+   "proposed": 0
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "last_turn_moves": 116,
+   "accepted": 67,
+   "proposed": 49
+  },
+  "no_deal_games": 49,
+  "no_deal_ended_by_last_turn_proposal": 49
+ }
+}
