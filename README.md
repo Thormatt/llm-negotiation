@@ -86,8 +86,13 @@ loyalty/                     the study (Python, uv)
   tests/                     unit tests (exact Nash solver, rules, parsing, negotiation engine)
   results/                   principals, raw replies per model, cost ledger, analysis output
 workshops/aaai27-loyal-agents/   workshop paper (AAAI-27 template)
+explainer/                   the 4½-minute explainer video (Remotion), covering all four studies
+video/                       an earlier 78-second cut, Study A only
 archive/computed-targets-2026/   an earlier, unreleased study; superseded, see its NOTE.md
 ```
+
+The explainer video, with the findings and their sources, is at
+https://aiwiththor.com/research/will-your-agent-lie.
 
 ## Reproduce
 

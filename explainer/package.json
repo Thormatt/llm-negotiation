@@ -1,0 +1,27 @@
+{
+  "name": "will-your-agent-lie-explainer",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "data": "cd ../loyalty && uv run python -I ../explainer/scripts/build_data.py",
+    "estimate": "node scripts/estimate-timings.mjs",
+    "narrate": "node scripts/narrate.mjs",
+    "sound": "uv run --no-project --with numpy python scripts/sound.py",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Explainer out/will-your-agent-lie.mp4 --browser-executable=scripts/chrome-in-process-gpu.sh",
+    "still": "remotion still src/index.ts Explainer out/still.png --browser-executable=scripts/chrome-in-process-gpu.sh",
+    "stills": "node scripts/stills.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/transitions": "4.0.543",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
